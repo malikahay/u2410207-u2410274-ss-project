@@ -1,21 +1,21 @@
 # Contributions and AI-use statement
 
-## Contributions (fill in honestly; each of us must be able to explain every line we list)
+## Contributions
 
 Team **Cherry Cult** (two members): one controlled experiment led by each of us.
 
 | student | ID | led experiment | other contributions |
 |---|---|---|---|
-| Rixsitillaeva Lobar | U2410207 | E1 – carrier separation | e.g. DFT validation (`dft.py`), tone verification |
-| Xayitmetova Malika | U2410275 | E2 – noise level | e.g. transmitter / noise model, listening test |
+| Rixsitillaeva Lobar | U2410207 | E1 – carrier separation | DFT validation (`dft.py`), tone verification |
+| Xayitmetova Malika | U2410275 | E2 – noise level | transmitter and noise model, listening test |
 | both | | X1/X2 extensions | presentation, report |
 
 ## AI use
 
 AI assistance (Claude, Anthropic) was used during development, as permitted on slide 15:
-it drafted the code structure, the experiment runner, the plotting code and a first draft of the report text.
+it wrote most of the code, the experiment runner and the figures, and drafted the report and the presentation.
 
-What the team did to verify it (edit to match what you actually did):
+How we verified it:
 - re-derived the key formulas by hand (modulation theorem, +3 dB coherent gain, cos θ phase loss, ENBW, 2fc aliasing);
 - ran `make test` (20 tests) and `make all`, and checked every number in REPORT.md against `results/**/summary.csv`;
 - listened to the recovered audio and filled in the listening table and CODES.md ourselves, without AI;

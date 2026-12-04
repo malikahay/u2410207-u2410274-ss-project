@@ -263,10 +263,13 @@ def experiment_plot(path, rows: list[dict], x_key: str, x_label: str, title: str
             ax.scatter([x] * len(v), v, s=9, color=col, alpha=0.45, zorder=3)
     if theory is not None:
         ax.plot(theory[0], theory[1], "--", color="#e09f3e", lw=2.2, label=theory[2], zorder=5)
+    if vlines:  # headroom above the data so the line labels never touch a curve or the frame
+        y0, y1 = ax.get_ylim()
+        ax.set_ylim(y0, y1 + 0.18 * (y1 - y0))
     for i, (xv, lab) in enumerate(vlines or []):
         ax.axvline(xv, color="k", ls=":", lw=1)
         y0, y1 = ax.get_ylim()
-        ax.text(xv, y1 - (0.04 + 0.07 * i) * (y1 - y0), f" {lab} ", va="top", fontsize=8,
+        ax.text(xv, y1 - (0.03 + 0.07 * i) * (y1 - y0), f" {lab} ", va="top", fontsize=8,
                 ha="right" if i % 2 == 0 else "left",
                 bbox=dict(boxstyle="round", fc="white", ec="none", alpha=0.85))
     if note:
