@@ -1,7 +1,7 @@
 # Radio Access-Code Challenge — Technical Report
 
 **Course:** Signals and Systems, Fall 2026 (Prof. Khodjaev) · **Option B**
-**Team Cherry Cult:** Rixsitillaeva Lobar (U2410207, E1 lead) · Xayitmetova Malika (U2410275, E2 lead)
+**Team Cherry Cult:** Rixsitillaeva Lobar (U2410207, E1 lead) · Xayitmetova Malika (U2410274, E2 lead)
 
 Every number in this report is produced by `make all`; the matching CSV and JSON files are in `results/`.
 

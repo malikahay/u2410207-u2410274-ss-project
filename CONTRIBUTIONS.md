@@ -7,7 +7,7 @@ Team **Cherry Cult** (two members): one controlled experiment led by each of us.
 | student | ID | led experiment | other contributions |
 |---|---|---|---|
 | Rixsitillaeva Lobar | U2410207 | E1 – carrier separation | DFT validation (`dft.py`), tone verification |
-| Xayitmetova Malika | U2410275 | E2 – noise level | transmitter and noise model, listening test |
+| Xayitmetova Malika | U2410274 | E2 – noise level | transmitter and noise model, listening test |
 | both | | X1/X2 extensions | presentation, report |
 
 ## AI use
