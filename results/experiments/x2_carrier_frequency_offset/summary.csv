@@ -1,0 +1,11 @@
+series,freq_offset_hz,n,si_sdr_mean,si_sdr_min,si_sdr_max,si_sdr_std
+known-carrier receiver (assumes 6000 Hz),0.0,3,32.69,32.66,32.71,0.02
+known-carrier receiver (assumes 6000 Hz),0.1,3,-14.91,-24.09,-9.48,7.99
+known-carrier receiver (assumes 6000 Hz),0.5,3,-16.96,-18.01,-15.88,1.06
+known-carrier receiver (assumes 6000 Hz),2.0,3,-24.03,-32.63,-19.2,7.47
+known-carrier receiver (assumes 6000 Hz),10.0,3,-33.26,-42.29,-27.29,7.95
+blind carrier recovery,0.0,3,32.69,32.66,32.71,0.02
+blind carrier recovery,0.1,3,32.68,32.65,32.69,0.02
+blind carrier recovery,0.5,3,32.68,32.67,32.69,0.01
+blind carrier recovery,2.0,3,32.69,32.65,32.75,0.05
+blind carrier recovery,10.0,3,32.67,32.63,32.71,0.04

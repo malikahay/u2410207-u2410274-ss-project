@@ -1,0 +1,22 @@
+series,bravo_gain_db,n,si_sdr_mean,si_sdr_min,si_sdr_max,si_sdr_std,sir_db_mean,sqnr_db_mean
+"Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",0.0,3,85.89,84.26,88.29,2.12,149.88,86.11
+"Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",10.0,3,79.43,77.13,81.74,2.31,139.88,79.48
+"Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",20.0,3,70.59,67.86,72.75,2.49,129.88,70.6
+"Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",30.0,3,60.71,57.82,62.96,2.63,119.88,60.71
+"Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",40.0,3,50.72,47.75,52.98,2.69,109.88,50.72
+"Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",50.0,3,40.65,37.73,42.83,2.63,99.88,40.65
+"Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",60.0,3,30.6,27.69,32.87,2.64,89.88,30.6
+"same receiver, float mixture (no 16-bit quantisation)",0.0,3,99.08,98.24,99.96,0.86,149.88,nan
+"same receiver, float mixture (no 16-bit quantisation)",10.0,3,99.07,98.24,99.96,0.86,139.88,nan
+"same receiver, float mixture (no 16-bit quantisation)",20.0,3,99.07,98.23,99.95,0.86,129.88,nan
+"same receiver, float mixture (no 16-bit quantisation)",30.0,3,99.02,98.16,99.88,0.86,119.88,nan
+"same receiver, float mixture (no 16-bit quantisation)",40.0,3,98.6,97.55,99.31,0.93,109.88,nan
+"same receiver, float mixture (no 16-bit quantisation)",50.0,3,95.98,93.9,98.2,2.15,99.88,nan
+"same receiver, float mixture (no 16-bit quantisation)",60.0,3,89.15,85.66,94.09,4.4,89.88,nan
+"naive 31-tap LPF, no BPF, 16-bit WAV",0.0,3,28.61,27.81,29.33,0.77,33.54,86.59
+"naive 31-tap LPF, no BPF, 16-bit WAV",10.0,3,22.69,22.32,23.36,0.58,23.54,79.96
+"naive 31-tap LPF, no BPF, 16-bit WAV",20.0,3,13.45,12.77,14.28,0.77,13.54,71.07
+"naive 31-tap LPF, no BPF, 16-bit WAV",30.0,3,3.53,2.82,4.39,0.8,3.54,61.19
+"naive 31-tap LPF, no BPF, 16-bit WAV",40.0,3,-6.46,-7.18,-5.6,0.8,-6.46,51.21
+"naive 31-tap LPF, no BPF, 16-bit WAV",50.0,3,-16.46,-17.18,-15.6,0.8,-16.46,41.14
+"naive 31-tap LPF, no BPF, 16-bit WAV",60.0,3,-26.46,-27.18,-25.6,0.8,-26.46,31.09

@@ -1,0 +1,38 @@
+[
+  {
+    "channel": "alpha",
+    "tone_hz": 500.0,
+    "carrier_hz": 6000.0,
+    "predicted_hz": 5500.0,
+    "measured_hz": 5500.0,
+    "amplitude": 0.25,
+    "carrier_bin_amplitude": 4.795037795731113e-16
+  },
+  {
+    "channel": "alpha",
+    "tone_hz": 500.0,
+    "carrier_hz": 6000.0,
+    "predicted_hz": 6500.0,
+    "measured_hz": 6500.0,
+    "amplitude": 0.25,
+    "carrier_bin_amplitude": 4.795037795731113e-16
+  },
+  {
+    "channel": "bravo",
+    "tone_hz": 1000.0,
+    "carrier_hz": 14000.0,
+    "predicted_hz": 13000.0,
+    "measured_hz": 13000.0,
+    "amplitude": 0.25,
+    "carrier_bin_amplitude": 1.85320047637385e-15
+  },
+  {
+    "channel": "bravo",
+    "tone_hz": 1000.0,
+    "carrier_hz": 14000.0,
+    "predicted_hz": 15000.0,
+    "measured_hz": 15000.0,
+    "amplitude": 0.25,
+    "carrier_bin_amplitude": 1.85320047637385e-15
+  }
+]

@@ -1,0 +1,222 @@
+{
+  "numerical_checks": [
+    {
+      "case": "impulse N=8",
+      "N": 8,
+      "max_abs_err_vs_fft": 0.0,
+      "max_abs_err_matrix_vs_direct": 0.0,
+      "roundtrip_err": 4.652682298944613e-16,
+      "parseval_rel_err": 0.0,
+      "passed": true
+    },
+    {
+      "case": "DC N=8",
+      "N": 8,
+      "max_abs_err_vs_fft": 4.652682298944613e-16,
+      "max_abs_err_matrix_vs_direct": 0.0,
+      "roundtrip_err": 1.1136651430976076e-15,
+      "parseval_rel_err": 0.0,
+      "passed": true
+    },
+    {
+      "case": "on-bin cosine k=3 N=8",
+      "N": 8,
+      "max_abs_err_vs_fft": 7.267063830582317e-16,
+      "max_abs_err_matrix_vs_direct": 2.2204460492503136e-16,
+      "roundtrip_err": 1.1167461685342185e-15,
+      "parseval_rel_err": 6.661338147750942e-16,
+      "passed": true
+    },
+    {
+      "case": "off-bin cosine k=3.5 N=8",
+      "N": 8,
+      "max_abs_err_vs_fft": 1.2348275298913997e-15,
+      "max_abs_err_matrix_vs_direct": 6.70840883573205e-17,
+      "roundtrip_err": 1.1908352871080339e-15,
+      "parseval_rel_err": 6.661338147750936e-16,
+      "passed": true
+    },
+    {
+      "case": "random real N=8",
+      "N": 8,
+      "max_abs_err_vs_fft": 1.3176835811616558e-15,
+      "max_abs_err_matrix_vs_direct": 3.942616616399865e-17,
+      "roundtrip_err": 9.104505742017336e-16,
+      "parseval_rel_err": 0.0,
+      "passed": true
+    },
+    {
+      "case": "random complex N=8",
+      "N": 8,
+      "max_abs_err_vs_fft": 6.116223848522937e-16,
+      "max_abs_err_matrix_vs_direct": 1.2491565833194687e-16,
+      "roundtrip_err": 1.1443916996305594e-15,
+      "parseval_rel_err": 0.0,
+      "passed": true
+    },
+    {
+      "case": "impulse N=16",
+      "N": 16,
+      "max_abs_err_vs_fft": 0.0,
+      "max_abs_err_matrix_vs_direct": 0.0,
+      "roundtrip_err": 1.0535300014771846e-15,
+      "parseval_rel_err": 0.0,
+      "passed": true
+    },
+    {
+      "case": "DC N=16",
+      "N": 16,
+      "max_abs_err_vs_fft": 1.8347864408028042e-15,
+      "max_abs_err_matrix_vs_direct": 9.062963147308383e-16,
+      "roundtrip_err": 3.793842292672916e-15,
+      "parseval_rel_err": 0.0,
+      "passed": true
+    },
+    {
+      "case": "on-bin cosine k=3 N=16",
+      "N": 16,
+      "max_abs_err_vs_fft": 2.1624907169973887e-15,
+      "max_abs_err_matrix_vs_direct": 3.2549847634148864e-15,
+      "roundtrip_err": 4.7980149858018155e-15,
+      "parseval_rel_err": 0.0,
+      "passed": true
+    },
+    {
+      "case": "off-bin cosine k=3.5 N=16",
+      "N": 16,
+      "max_abs_err_vs_fft": 3.3089748075385107e-15,
+      "max_abs_err_matrix_vs_direct": 4.976510875199613e-15,
+      "roundtrip_err": 4.912584970804697e-15,
+      "parseval_rel_err": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "case": "random real N=16",
+      "N": 16,
+      "max_abs_err_vs_fft": 4.7516946519319074e-15,
+      "max_abs_err_matrix_vs_direct": 8.127845677227771e-15,
+      "roundtrip_err": 4.5850497163011565e-15,
+      "parseval_rel_err": 8.484204525213978e-16,
+      "passed": true
+    },
+    {
+      "case": "random complex N=16",
+      "N": 16,
+      "max_abs_err_vs_fft": 3.563884505834088e-15,
+      "max_abs_err_matrix_vs_direct": 3.531365907856932e-15,
+      "roundtrip_err": 8.81491912409125e-15,
+      "parseval_rel_err": 1.1005329754380482e-15,
+      "passed": true
+    },
+    {
+      "case": "impulse N=64",
+      "N": 64,
+      "max_abs_err_vs_fft": 0.0,
+      "max_abs_err_matrix_vs_direct": 0.0,
+      "roundtrip_err": 2.5094015431111174e-15,
+      "parseval_rel_err": 0.0,
+      "passed": true
+    },
+    {
+      "case": "DC N=64",
+      "N": 64,
+      "max_abs_err_vs_fft": 2.4773875302010774e-15,
+      "max_abs_err_matrix_vs_direct": 3.5256000034958512e-15,
+      "roundtrip_err": 1.3212055405817537e-14,
+      "parseval_rel_err": 0.0,
+      "passed": true
+    },
+    {
+      "case": "on-bin cosine k=3 N=64",
+      "N": 64,
+      "max_abs_err_vs_fft": 6.4569478792770545e-15,
+      "max_abs_err_matrix_vs_direct": 4.534476258219781e-15,
+      "roundtrip_err": 1.576888549161595e-14,
+      "parseval_rel_err": 1.1102230246251567e-15,
+      "passed": true
+    },
+    {
+      "case": "off-bin cosine k=3.5 N=64",
+      "N": 64,
+      "max_abs_err_vs_fft": 2.6730336735159284e-14,
+      "max_abs_err_matrix_vs_direct": 1.8277642722415243e-14,
+      "roundtrip_err": 1.8659377903364524e-14,
+      "parseval_rel_err": 7.327471962526033e-15,
+      "passed": true
+    },
+    {
+      "case": "random real N=64",
+      "N": 64,
+      "max_abs_err_vs_fft": 2.934132822698546e-14,
+      "max_abs_err_matrix_vs_direct": 1.6298635161703744e-14,
+      "roundtrip_err": 2.3583603615735964e-14,
+      "parseval_rel_err": 6.111314496494713e-16,
+      "passed": true
+    },
+    {
+      "case": "random complex N=64",
+      "N": 64,
+      "max_abs_err_vs_fft": 1.4487859866301358e-14,
+      "max_abs_err_matrix_vs_direct": 1.6407382436305737e-14,
+      "roundtrip_err": 3.124839018643814e-14,
+      "parseval_rel_err": 1.145158827525284e-15,
+      "passed": true
+    },
+    {
+      "case": "random real N=100",
+      "N": 100,
+      "max_abs_err_vs_fft": 2.5075258278179682e-14,
+      "max_abs_err_matrix_vs_direct": 2.841058982721953e-14,
+      "roundtrip_err": 6.595313626951852e-14,
+      "parseval_rel_err": 1.1095018400302116e-15,
+      "passed": true
+    }
+  ],
+  "analytic_checks": {
+    "impulse -> flat spectrum of ones": true,
+    "DC -> X[0]=N, others 0": true,
+    "cos(k=3) -> N/2 at bins 3 and N-3": true,
+    "sin(k=3) -> phase -90 deg at bin 3": true,
+    "cos(k=3, +45 deg) -> phase +45 deg at bin 3": true,
+    "circular shift theorem": true,
+    "real input -> X[N-m] = conj(X[m])": true
+  },
+  "timing_s": [
+    {
+      "N": 16,
+      "direct_loop": 2.400000812485814e-05,
+      "matrix": 5.458015948534012e-06,
+      "numpy_fft": 1.8749851733446121e-06
+    },
+    {
+      "N": 32,
+      "direct_loop": 9.187497198581696e-05,
+      "matrix": 1.4499993994832039e-05,
+      "numpy_fft": 2.249958924949169e-06
+    },
+    {
+      "N": 64,
+      "direct_loop": 0.000375000003259629,
+      "matrix": 5.729199619963765e-05,
+      "numpy_fft": 2.5830231606960297e-06
+    },
+    {
+      "N": 128,
+      "direct_loop": 0.0015702919918112457,
+      "matrix": 0.00016904197400435805,
+      "numpy_fft": 3.1249946914613247e-06
+    },
+    {
+      "N": 256,
+      "direct_loop": 0.00611208297777921,
+      "matrix": 0.0006020410219207406,
+      "numpy_fft": 4.249974153935909e-06
+    },
+    {
+      "N": 512,
+      "direct_loop": 0.024773125012870878,
+      "matrix": 0.0023277499713003635,
+      "numpy_fft": 4.249974153935909e-06
+    }
+  ]
+}

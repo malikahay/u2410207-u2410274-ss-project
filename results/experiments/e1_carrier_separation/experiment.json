@@ -1,0 +1,223 @@
+{
+  "key": "e1_carrier_separation",
+  "lead": "Student 1",
+  "factor": "Carrier separation \u0394 = f_Bravo \u2212 f_Alpha (Alpha fixed at 6 kHz)",
+  "question": "When do the channels become hard to separate?",
+  "prediction": "Each station occupies fc \u00b1 B (B = 2 kHz), so the spectra touch when \u0394 = 2B = 4 kHz. After mixing with 2cos(2\u03c0\u00b76k\u00b7t), Bravo lands at \u0394 \u00b1 B; it stays outside the LPF (pass 2.0 kHz, stop 2.5 kHz) while \u0394 \u2212 B \u2265 2.5 kHz, i.e. \u0394 \u2265 4.5 kHz. Prediction: a flat plateau limited only by the filters for \u0394 \u2265 4.5 kHz, a gradual drop between 4.5 and 4 kHz (only the filter's transition band is hit), and a steep collapse below 4 kHz because the spectra overlap and NO linear filter can separate overlapping spectra. Because speech energy is concentrated below ~1 kHz, the collapse is predicted to become severe only once Bravo's strong low-frequency part (fc_B \u2212 1 kHz) enters Alpha's band, around \u0394 \u2248 3 kHz.",
+  "settings": [
+    8.0,
+    6.0,
+    5.0,
+    4.5,
+    4.25,
+    4.0,
+    3.5,
+    3.0,
+    2.5,
+    2.0
+  ],
+  "x_key": "sep_khz",
+  "n_trials": 3,
+  "summary": [
+    {
+      "series": "Alpha output (fc = 6 kHz)",
+      "sep_khz": 8.0,
+      "n": 3,
+      "si_sdr_mean": 85.89,
+      "si_sdr_min": 84.26,
+      "si_sdr_max": 88.29,
+      "si_sdr_std": 2.12,
+      "sir_db_mean": 149.88
+    },
+    {
+      "series": "Alpha output (fc = 6 kHz)",
+      "sep_khz": 6.0,
+      "n": 3,
+      "si_sdr_mean": 85.17,
+      "si_sdr_min": 83.56,
+      "si_sdr_max": 87.66,
+      "si_sdr_std": 2.19,
+      "sir_db_mean": 146.88
+    },
+    {
+      "series": "Alpha output (fc = 6 kHz)",
+      "sep_khz": 5.0,
+      "n": 3,
+      "si_sdr_mean": 86.09,
+      "si_sdr_min": 84.22,
+      "si_sdr_max": 88.62,
+      "si_sdr_std": 2.28,
+      "sir_db_mean": 141.45
+    },
+    {
+      "series": "Alpha output (fc = 6 kHz)",
+      "sep_khz": 4.5,
+      "n": 3,
+      "si_sdr_mean": 85.95,
+      "si_sdr_min": 84.28,
+      "si_sdr_max": 88.42,
+      "si_sdr_std": 2.18,
+      "sir_db_mean": 134.58
+    },
+    {
+      "series": "Alpha output (fc = 6 kHz)",
+      "sep_khz": 4.25,
+      "n": 3,
+      "si_sdr_mean": 77.41,
+      "si_sdr_min": 70.88,
+      "si_sdr_max": 81.4,
+      "si_sdr_std": 5.7,
+      "sir_db_mean": 78.66
+    },
+    {
+      "series": "Alpha output (fc = 6 kHz)",
+      "sep_khz": 4.0,
+      "n": 3,
+      "si_sdr_mean": 37.87,
+      "si_sdr_min": 30.93,
+      "si_sdr_max": 42.32,
+      "si_sdr_std": 6.08,
+      "sir_db_mean": 37.87
+    },
+    {
+      "series": "Alpha output (fc = 6 kHz)",
+      "sep_khz": 3.5,
+      "n": 3,
+      "si_sdr_mean": 25.06,
+      "si_sdr_min": 22.89,
+      "si_sdr_max": 29.26,
+      "si_sdr_std": 3.64,
+      "sir_db_mean": 25.06
+    },
+    {
+      "series": "Alpha output (fc = 6 kHz)",
+      "sep_khz": 3.0,
+      "n": 3,
+      "si_sdr_mean": 18.36,
+      "si_sdr_min": 14.75,
+      "si_sdr_max": 23.5,
+      "si_sdr_std": 4.57,
+      "sir_db_mean": 18.36
+    },
+    {
+      "series": "Alpha output (fc = 6 kHz)",
+      "sep_khz": 2.5,
+      "n": 3,
+      "si_sdr_mean": 10.15,
+      "si_sdr_min": 8.08,
+      "si_sdr_max": 12.28,
+      "si_sdr_std": 2.1,
+      "sir_db_mean": 10.15
+    },
+    {
+      "series": "Alpha output (fc = 6 kHz)",
+      "sep_khz": 2.0,
+      "n": 3,
+      "si_sdr_mean": 5.11,
+      "si_sdr_min": 4.49,
+      "si_sdr_max": 5.56,
+      "si_sdr_std": 0.55,
+      "sir_db_mean": 5.1
+    },
+    {
+      "series": "Bravo output (fc = 6 kHz + \u0394)",
+      "sep_khz": 8.0,
+      "n": 3,
+      "si_sdr_mean": 86.12,
+      "si_sdr_min": 84.45,
+      "si_sdr_max": 88.8,
+      "si_sdr_std": 2.35,
+      "sir_db_mean": 145.05
+    },
+    {
+      "series": "Bravo output (fc = 6 kHz + \u0394)",
+      "sep_khz": 6.0,
+      "n": 3,
+      "si_sdr_mean": 85.63,
+      "si_sdr_min": 83.86,
+      "si_sdr_max": 88.6,
+      "si_sdr_std": 2.59,
+      "sir_db_mean": 144.65
+    },
+    {
+      "series": "Bravo output (fc = 6 kHz + \u0394)",
+      "sep_khz": 5.0,
+      "n": 3,
+      "si_sdr_mean": 86.29,
+      "si_sdr_min": 84.43,
+      "si_sdr_max": 89.09,
+      "si_sdr_std": 2.47,
+      "sir_db_mean": 138.72
+    },
+    {
+      "series": "Bravo output (fc = 6 kHz + \u0394)",
+      "sep_khz": 4.5,
+      "n": 3,
+      "si_sdr_mean": 86.18,
+      "si_sdr_min": 84.51,
+      "si_sdr_max": 88.96,
+      "si_sdr_std": 2.42,
+      "sir_db_mean": 132.88
+    },
+    {
+      "series": "Bravo output (fc = 6 kHz + \u0394)",
+      "sep_khz": 4.25,
+      "n": 3,
+      "si_sdr_mean": 75.34,
+      "si_sdr_min": 73.43,
+      "si_sdr_max": 77.19,
+      "si_sdr_std": 1.88,
+      "sir_db_mean": 75.7
+    },
+    {
+      "series": "Bravo output (fc = 6 kHz + \u0394)",
+      "sep_khz": 4.0,
+      "n": 3,
+      "si_sdr_mean": 36.27,
+      "si_sdr_min": 35.92,
+      "si_sdr_max": 36.56,
+      "si_sdr_std": 0.32,
+      "sir_db_mean": 36.27
+    },
+    {
+      "series": "Bravo output (fc = 6 kHz + \u0394)",
+      "sep_khz": 3.5,
+      "n": 3,
+      "si_sdr_mean": 22.21,
+      "si_sdr_min": 20.12,
+      "si_sdr_max": 25.0,
+      "si_sdr_std": 2.52,
+      "sir_db_mean": 22.21
+    },
+    {
+      "series": "Bravo output (fc = 6 kHz + \u0394)",
+      "sep_khz": 3.0,
+      "n": 3,
+      "si_sdr_mean": 16.57,
+      "si_sdr_min": 15.16,
+      "si_sdr_max": 17.97,
+      "si_sdr_std": 1.41,
+      "sir_db_mean": 16.57
+    },
+    {
+      "series": "Bravo output (fc = 6 kHz + \u0394)",
+      "sep_khz": 2.5,
+      "n": 3,
+      "si_sdr_mean": 9.25,
+      "si_sdr_min": 8.43,
+      "si_sdr_max": 9.69,
+      "si_sdr_std": 0.71,
+      "sir_db_mean": 9.25
+    },
+    {
+      "series": "Bravo output (fc = 6 kHz + \u0394)",
+      "sep_khz": 2.0,
+      "n": 3,
+      "si_sdr_mean": 5.36,
+      "si_sdr_min": 5.24,
+      "si_sdr_max": 5.53,
+      "si_sdr_std": 0.15,
+      "sir_db_mean": 5.35
+    }
+  ]
+}

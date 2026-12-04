@@ -1,0 +1,108 @@
+{
+  "key": "x2_carrier_frequency_offset",
+  "lead": "Team (extension)",
+  "factor": "Carrier frequency error \u0394f at the transmitter; band SNR 30 dB",
+  "question": "What does a slightly wrong carrier frequency do?",
+  "prediction": "Known-carrier output = x(t)\u00b7cos(2\u03c0\u0394f\u00b7t): a slow 'fading' that silences the speech every 1/(2\u0394f) s. Even \u0394f = 0.1 Hz fades the voice out every 5 s; the time-varying gain is a distortion that SI-SDR penalises heavily, so we predict a sharp loss already for \u0394f \u2265 0.1 Hz. The blind receiver estimates the carrier from the 2fc line of r\u00b2(t) (resolution \u2248 fs/N_fft \u2248 0.01 Hz) and should stay flat.",
+  "settings": [
+    0.0,
+    0.1,
+    0.5,
+    2.0,
+    10.0
+  ],
+  "x_key": "freq_offset_hz",
+  "n_trials": 3,
+  "summary": [
+    {
+      "series": "known-carrier receiver (assumes 6000 Hz)",
+      "freq_offset_hz": 0.0,
+      "n": 3,
+      "si_sdr_mean": 32.69,
+      "si_sdr_min": 32.66,
+      "si_sdr_max": 32.71,
+      "si_sdr_std": 0.02
+    },
+    {
+      "series": "known-carrier receiver (assumes 6000 Hz)",
+      "freq_offset_hz": 0.1,
+      "n": 3,
+      "si_sdr_mean": -14.91,
+      "si_sdr_min": -24.09,
+      "si_sdr_max": -9.48,
+      "si_sdr_std": 7.99
+    },
+    {
+      "series": "known-carrier receiver (assumes 6000 Hz)",
+      "freq_offset_hz": 0.5,
+      "n": 3,
+      "si_sdr_mean": -16.96,
+      "si_sdr_min": -18.01,
+      "si_sdr_max": -15.88,
+      "si_sdr_std": 1.06
+    },
+    {
+      "series": "known-carrier receiver (assumes 6000 Hz)",
+      "freq_offset_hz": 2.0,
+      "n": 3,
+      "si_sdr_mean": -24.03,
+      "si_sdr_min": -32.63,
+      "si_sdr_max": -19.2,
+      "si_sdr_std": 7.47
+    },
+    {
+      "series": "known-carrier receiver (assumes 6000 Hz)",
+      "freq_offset_hz": 10.0,
+      "n": 3,
+      "si_sdr_mean": -33.26,
+      "si_sdr_min": -42.29,
+      "si_sdr_max": -27.29,
+      "si_sdr_std": 7.95
+    },
+    {
+      "series": "blind carrier recovery",
+      "freq_offset_hz": 0.0,
+      "n": 3,
+      "si_sdr_mean": 32.69,
+      "si_sdr_min": 32.66,
+      "si_sdr_max": 32.71,
+      "si_sdr_std": 0.02
+    },
+    {
+      "series": "blind carrier recovery",
+      "freq_offset_hz": 0.1,
+      "n": 3,
+      "si_sdr_mean": 32.68,
+      "si_sdr_min": 32.65,
+      "si_sdr_max": 32.69,
+      "si_sdr_std": 0.02
+    },
+    {
+      "series": "blind carrier recovery",
+      "freq_offset_hz": 0.5,
+      "n": 3,
+      "si_sdr_mean": 32.68,
+      "si_sdr_min": 32.67,
+      "si_sdr_max": 32.69,
+      "si_sdr_std": 0.01
+    },
+    {
+      "series": "blind carrier recovery",
+      "freq_offset_hz": 2.0,
+      "n": 3,
+      "si_sdr_mean": 32.69,
+      "si_sdr_min": 32.65,
+      "si_sdr_max": 32.75,
+      "si_sdr_std": 0.05
+    },
+    {
+      "series": "blind carrier recovery",
+      "freq_offset_hz": 10.0,
+      "n": 3,
+      "si_sdr_mean": 32.67,
+      "si_sdr_min": 32.63,
+      "si_sdr_max": 32.71,
+      "si_sdr_std": 0.04
+    }
+  ]
+}

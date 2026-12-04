@@ -1,0 +1,90 @@
+{
+  "key": "e2_noise_level",
+  "lead": "Student 2",
+  "factor": "Channel noise level (white Gaussian), stated as SNR inside Alpha's band 4\u20138 kHz",
+  "question": "How does noise affect the recovered speech?",
+  "prediction": "Coherent DSB-SC detection: the in-phase noise component survives, the quadrature one is rejected, while the signal power doubles, so SNR_out = SNR_band + 3.0 dB. The LPF's real noise bandwidth (2201 Hz) is a bit wider than B = 2000 Hz, costing 0.42 dB. Prediction: output SI-SDR follows a straight line of slope 1 dB/dB, about +2.5 dB above the input SNR, with no threshold effect (unlike envelope detection of AM). Speech should remain understandable down to roughly 0 dB band SNR and be very hard to follow at \u221210 dB.",
+  "settings": [
+    30.0,
+    20.0,
+    10.0,
+    5.0,
+    0.0,
+    -5.0,
+    -10.0
+  ],
+  "x_key": "band_snr_db",
+  "n_trials": 3,
+  "summary": [
+    {
+      "series": "Alpha output (measured)",
+      "band_snr_db": 30.0,
+      "n": 3,
+      "si_sdr_mean": 32.69,
+      "si_sdr_min": 32.66,
+      "si_sdr_max": 32.71,
+      "si_sdr_std": 0.03,
+      "measured_out_snr_db_mean": 32.69
+    },
+    {
+      "series": "Alpha output (measured)",
+      "band_snr_db": 20.0,
+      "n": 3,
+      "si_sdr_mean": 22.67,
+      "si_sdr_min": 22.66,
+      "si_sdr_max": 22.69,
+      "si_sdr_std": 0.01,
+      "measured_out_snr_db_mean": 22.67
+    },
+    {
+      "series": "Alpha output (measured)",
+      "band_snr_db": 10.0,
+      "n": 3,
+      "si_sdr_mean": 12.69,
+      "si_sdr_min": 12.68,
+      "si_sdr_max": 12.69,
+      "si_sdr_std": 0.01,
+      "measured_out_snr_db_mean": 12.69
+    },
+    {
+      "series": "Alpha output (measured)",
+      "band_snr_db": 5.0,
+      "n": 3,
+      "si_sdr_mean": 7.66,
+      "si_sdr_min": 7.62,
+      "si_sdr_max": 7.69,
+      "si_sdr_std": 0.03,
+      "measured_out_snr_db_mean": 7.66
+    },
+    {
+      "series": "Alpha output (measured)",
+      "band_snr_db": 0.0,
+      "n": 3,
+      "si_sdr_mean": 2.67,
+      "si_sdr_min": 2.66,
+      "si_sdr_max": 2.68,
+      "si_sdr_std": 0.01,
+      "measured_out_snr_db_mean": 2.66
+    },
+    {
+      "series": "Alpha output (measured)",
+      "band_snr_db": -5.0,
+      "n": 3,
+      "si_sdr_mean": -2.31,
+      "si_sdr_min": -2.32,
+      "si_sdr_max": -2.3,
+      "si_sdr_std": 0.01,
+      "measured_out_snr_db_mean": -2.32
+    },
+    {
+      "series": "Alpha output (measured)",
+      "band_snr_db": -10.0,
+      "n": 3,
+      "si_sdr_mean": -7.33,
+      "si_sdr_min": -7.37,
+      "si_sdr_max": -7.28,
+      "si_sdr_std": 0.04,
+      "measured_out_snr_db_mean": -7.34
+    }
+  ]
+}

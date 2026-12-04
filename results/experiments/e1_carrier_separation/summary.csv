@@ -1,0 +1,21 @@
+series,sep_khz,n,si_sdr_mean,si_sdr_min,si_sdr_max,si_sdr_std,sir_db_mean
+Alpha output (fc = 6 kHz),8.0,3,85.89,84.26,88.29,2.12,149.88
+Alpha output (fc = 6 kHz),6.0,3,85.17,83.56,87.66,2.19,146.88
+Alpha output (fc = 6 kHz),5.0,3,86.09,84.22,88.62,2.28,141.45
+Alpha output (fc = 6 kHz),4.5,3,85.95,84.28,88.42,2.18,134.58
+Alpha output (fc = 6 kHz),4.25,3,77.41,70.88,81.4,5.7,78.66
+Alpha output (fc = 6 kHz),4.0,3,37.87,30.93,42.32,6.08,37.87
+Alpha output (fc = 6 kHz),3.5,3,25.06,22.89,29.26,3.64,25.06
+Alpha output (fc = 6 kHz),3.0,3,18.36,14.75,23.5,4.57,18.36
+Alpha output (fc = 6 kHz),2.5,3,10.15,8.08,12.28,2.1,10.15
+Alpha output (fc = 6 kHz),2.0,3,5.11,4.49,5.56,0.55,5.1
+Bravo output (fc = 6 kHz + Δ),8.0,3,86.12,84.45,88.8,2.35,145.05
+Bravo output (fc = 6 kHz + Δ),6.0,3,85.63,83.86,88.6,2.59,144.65
+Bravo output (fc = 6 kHz + Δ),5.0,3,86.29,84.43,89.09,2.47,138.72
+Bravo output (fc = 6 kHz + Δ),4.5,3,86.18,84.51,88.96,2.42,132.88
+Bravo output (fc = 6 kHz + Δ),4.25,3,75.34,73.43,77.19,1.88,75.7
+Bravo output (fc = 6 kHz + Δ),4.0,3,36.27,35.92,36.56,0.32,36.27
+Bravo output (fc = 6 kHz + Δ),3.5,3,22.21,20.12,25.0,2.52,22.21
+Bravo output (fc = 6 kHz + Δ),3.0,3,16.57,15.16,17.97,1.41,16.57
+Bravo output (fc = 6 kHz + Δ),2.5,3,9.25,8.43,9.69,0.71,9.25
+Bravo output (fc = 6 kHz + Δ),2.0,3,5.36,5.24,5.53,0.15,5.35

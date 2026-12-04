@@ -1,0 +1,8 @@
+series,band_snr_db,n,si_sdr_mean,si_sdr_min,si_sdr_max,si_sdr_std,measured_out_snr_db_mean
+Alpha output (measured),30.0,3,32.69,32.66,32.71,0.03,32.69
+Alpha output (measured),20.0,3,22.67,22.66,22.69,0.01,22.67
+Alpha output (measured),10.0,3,12.69,12.68,12.69,0.01,12.69
+Alpha output (measured),5.0,3,7.66,7.62,7.69,0.03,7.66
+Alpha output (measured),0.0,3,2.67,2.66,2.68,0.01,2.66
+Alpha output (measured),-5.0,3,-2.31,-2.32,-2.3,0.01,-2.32
+Alpha output (measured),-10.0,3,-7.33,-7.37,-7.28,0.04,-7.34

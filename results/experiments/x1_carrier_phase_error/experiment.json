@@ -1,0 +1,108 @@
+{
+  "key": "x1_carrier_phase_error",
+  "lead": "Team (extension)",
+  "factor": "Carrier phase error \u03b8 at the transmitter (receiver assumes \u03b8 = 0); band SNR 30 dB",
+  "question": "What happens when the baseline assumption 'known phase' is violated?",
+  "prediction": "Known-carrier output = x(t)\u00b7cos \u03b8. SI-SDR is scale-invariant, so a constant cos \u03b8 costs nothing until the attenuated speech meets the fixed noise floor: the output SNR drops by 20\u00b7log10|cos \u03b8| (\u22121.2 dB at 30\u00b0, \u22126 dB at 60\u00b0, \u221215 dB at 80\u00b0) and at exactly 90\u00b0 the speech disappears completely (failure case). The blind receiver (squaring loop + I/Q phase tracking) should be flat for all \u03b8.",
+  "settings": [
+    0.0,
+    30.0,
+    60.0,
+    80.0,
+    90.0
+  ],
+  "x_key": "phase_deg",
+  "n_trials": 3,
+  "summary": [
+    {
+      "series": "known-carrier receiver (assumes phase 0)",
+      "phase_deg": 0.0,
+      "n": 3,
+      "si_sdr_mean": 32.68,
+      "si_sdr_min": 32.65,
+      "si_sdr_max": 32.69,
+      "si_sdr_std": 0.02
+    },
+    {
+      "series": "known-carrier receiver (assumes phase 0)",
+      "phase_deg": 30.0,
+      "n": 3,
+      "si_sdr_mean": 31.41,
+      "si_sdr_min": 31.41,
+      "si_sdr_max": 31.42,
+      "si_sdr_std": 0.01
+    },
+    {
+      "series": "known-carrier receiver (assumes phase 0)",
+      "phase_deg": 60.0,
+      "n": 3,
+      "si_sdr_mean": 26.66,
+      "si_sdr_min": 26.62,
+      "si_sdr_max": 26.68,
+      "si_sdr_std": 0.03
+    },
+    {
+      "series": "known-carrier receiver (assumes phase 0)",
+      "phase_deg": 80.0,
+      "n": 3,
+      "si_sdr_mean": 17.44,
+      "si_sdr_min": 17.42,
+      "si_sdr_max": 17.45,
+      "si_sdr_std": 0.02
+    },
+    {
+      "series": "known-carrier receiver (assumes phase 0)",
+      "phase_deg": 90.0,
+      "n": 3,
+      "si_sdr_mean": -53.23,
+      "si_sdr_min": -54.67,
+      "si_sdr_max": -50.54,
+      "si_sdr_std": 2.33
+    },
+    {
+      "series": "blind carrier recovery",
+      "phase_deg": 0.0,
+      "n": 3,
+      "si_sdr_mean": 32.68,
+      "si_sdr_min": 32.65,
+      "si_sdr_max": 32.69,
+      "si_sdr_std": 0.02
+    },
+    {
+      "series": "blind carrier recovery",
+      "phase_deg": 30.0,
+      "n": 3,
+      "si_sdr_mean": 32.67,
+      "si_sdr_min": 32.66,
+      "si_sdr_max": 32.68,
+      "si_sdr_std": 0.01
+    },
+    {
+      "series": "blind carrier recovery",
+      "phase_deg": 60.0,
+      "n": 3,
+      "si_sdr_mean": 32.67,
+      "si_sdr_min": 32.65,
+      "si_sdr_max": 32.68,
+      "si_sdr_std": 0.02
+    },
+    {
+      "series": "blind carrier recovery",
+      "phase_deg": 80.0,
+      "n": 3,
+      "si_sdr_mean": 32.68,
+      "si_sdr_min": 32.67,
+      "si_sdr_max": 32.69,
+      "si_sdr_std": 0.01
+    },
+    {
+      "series": "blind carrier recovery",
+      "phase_deg": 90.0,
+      "n": 3,
+      "si_sdr_mean": 32.66,
+      "si_sdr_min": 32.64,
+      "si_sdr_max": 32.68,
+      "si_sdr_std": 0.02
+    }
+  ]
+}

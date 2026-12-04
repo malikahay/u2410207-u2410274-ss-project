@@ -1,0 +1,59 @@
+{
+  "codes": {
+    "alpha": "81063",
+    "bravo": "40363"
+  },
+  "seed": 2026,
+  "voices": {
+    "alpha": "Samantha",
+    "bravo": "Daniel"
+  },
+  "speech_source": {
+    "alpha": "tts",
+    "bravo": "tts"
+  },
+  "versions": {
+    "clean": {
+      "fs": 48000,
+      "message_bw_hz": 2000.0,
+      "noise_band_snr_db": null,
+      "noise_ref": "alpha",
+      "pcm16": true,
+      "stations": {
+        "alpha": {
+          "fc": 6000.0,
+          "gain_db": 0.0,
+          "phase": 0.0,
+          "freq_offset": 0.0
+        },
+        "bravo": {
+          "fc": 14000.0,
+          "gain_db": 0.0,
+          "phase": 0.0,
+          "freq_offset": 0.0
+        }
+      }
+    },
+    "noisy": {
+      "fs": 48000,
+      "message_bw_hz": 2000.0,
+      "noise_band_snr_db": 5.0,
+      "noise_ref": "alpha",
+      "pcm16": true,
+      "stations": {
+        "alpha": {
+          "fc": 6000.0,
+          "gain_db": 0.0,
+          "phase": 0.0,
+          "freq_offset": 0.0
+        },
+        "bravo": {
+          "fc": 14000.0,
+          "gain_db": 0.0,
+          "phase": 0.0,
+          "freq_offset": 0.0
+        }
+      }
+    }
+  }
+}

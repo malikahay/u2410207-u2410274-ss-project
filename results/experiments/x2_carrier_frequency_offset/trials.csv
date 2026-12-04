@@ -1,0 +1,31 @@
+freq_offset_hz,trial,series,si_sdr_db,corr,code_alpha,code_bravo
+0.0,0,known-carrier receiver (assumes 6000 Hz),32.6972,0.9997,25868,42255
+0.0,0,blind carrier recovery,32.6972,0.9997,25868,42255
+0.0,1,known-carrier receiver (assumes 6000 Hz),32.6618,0.9997,96805,17810
+0.0,1,blind carrier recovery,32.6618,0.9997,96805,17810
+0.0,2,known-carrier receiver (assumes 6000 Hz),32.705,0.9997,63738,76373
+0.0,2,blind carrier recovery,32.705,0.9997,63738,76373
+0.1,0,known-carrier receiver (assumes 6000 Hz),-9.4758,0.3184,25868,42255
+0.1,0,blind carrier recovery,32.6937,0.9997,25868,42255
+0.1,1,known-carrier receiver (assumes 6000 Hz),-11.1773,0.2662,96805,17810
+0.1,1,blind carrier recovery,32.6522,0.9997,96805,17810
+0.1,2,known-carrier receiver (assumes 6000 Hz),-24.0851,0.0624,63738,76373
+0.1,2,blind carrier recovery,32.6821,0.9997,63738,76373
+0.5,0,known-carrier receiver (assumes 6000 Hz),-15.8838,0.1586,25868,42255
+0.5,0,blind carrier recovery,32.6849,0.9997,25868,42255
+0.5,1,known-carrier receiver (assumes 6000 Hz),-16.9982,0.1399,96805,17810
+0.5,1,blind carrier recovery,32.6876,0.9997,96805,17810
+0.5,2,known-carrier receiver (assumes 6000 Hz),-18.013,0.1247,63738,76373
+0.5,2,blind carrier recovery,32.6748,0.9997,63738,76373
+2.0,0,known-carrier receiver (assumes 6000 Hz),-20.2513,0.0967,25868,42255
+2.0,0,blind carrier recovery,32.6875,0.9997,25868,42255
+2.0,1,known-carrier receiver (assumes 6000 Hz),-19.1989,0.109,96805,17810
+2.0,1,blind carrier recovery,32.7465,0.9997,96805,17810
+2.0,2,known-carrier receiver (assumes 6000 Hz),-32.633,0.0233,63738,76373
+2.0,2,blind carrier recovery,32.6474,0.9997,63738,76373
+10.0,0,known-carrier receiver (assumes 6000 Hz),-27.2911,0.0432,25868,42255
+10.0,0,blind carrier recovery,32.6782,0.9997,25868,42255
+10.0,1,known-carrier receiver (assumes 6000 Hz),-42.2875,0.0077,96805,17810
+10.0,1,blind carrier recovery,32.6344,0.9997,96805,17810
+10.0,2,known-carrier receiver (assumes 6000 Hz),-30.1923,0.0309,63738,76373
+10.0,2,blind carrier recovery,32.7108,0.9997,63738,76373

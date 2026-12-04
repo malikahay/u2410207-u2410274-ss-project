@@ -1,0 +1,22 @@
+band_snr_db,trial,measured_out_snr_db,series,si_sdr_db,corr,code_alpha,code_bravo
+30.0,0,32.7136,Alpha output (measured),32.713,0.9997,25868,42255
+30.0,1,32.6615,Alpha output (measured),32.6623,0.9997,96805,17810
+30.0,2,32.6841,Alpha output (measured),32.6846,0.9997,63738,76373
+20.0,0,22.691,Alpha output (measured),22.6894,0.9973,25868,42255
+20.0,1,22.6696,Alpha output (measured),22.6682,0.9973,96805,17810
+20.0,2,22.663,Alpha output (measured),22.6629,0.9973,63738,76373
+10.0,0,12.6811,Alpha output (measured),12.6815,0.9741,25868,42255
+10.0,1,12.6895,Alpha output (measured),12.6933,0.9741,96805,17810
+10.0,2,12.6901,Alpha output (measured),12.6881,0.9741,63738,76373
+5.0,0,7.6595,Alpha output (measured),7.6633,0.924,25868,42255
+5.0,1,7.6712,Alpha output (measured),7.6941,0.9245,96805,17810
+5.0,2,7.6442,Alpha output (measured),7.6245,0.9234,63738,76373
+0.0,0,2.6667,Alpha output (measured),2.664,0.8054,25868,42255
+0.0,1,2.662,Alpha output (measured),2.6614,0.8053,96805,17810
+0.0,2,2.6581,Alpha output (measured),2.677,0.8059,63738,76373
+-5.0,0,-2.3053,Alpha output (measured),-2.3159,0.6081,25868,42255
+-5.0,1,-2.3153,Alpha output (measured),-2.2964,0.6089,96805,17810
+-5.0,2,-2.3494,Alpha output (measured),-2.317,0.608,63738,76373
+-10.0,0,-7.3097,Alpha output (measured),-7.338,0.3947,25868,42255
+-10.0,1,-7.3416,Alpha output (measured),-7.3675,0.3936,96805,17810
+-10.0,2,-7.3565,Alpha output (measured),-7.2837,0.3968,63738,76373
