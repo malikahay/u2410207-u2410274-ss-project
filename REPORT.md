@@ -1,7 +1,7 @@
 # Radio Access-Code Challenge — Technical Report
 
 **Course:** Signals and Systems, Fall 2026 (Prof. Khodjaev) · **Option B**
-**Team:** _Student 1_ (E1 lead) · _Student 2_ (E2 lead) · _Student 3_ (E3 lead)
+**Team Cherry Cult:** Rixsitillaeva Lobar (U2410207, E1 lead) · Xayitmetova Malika (U2410275, E2 lead)
 
 Every number in this report is produced by `make all`; the matching CSV and JSON files are in `results/`.
 
@@ -14,9 +14,9 @@ Every number in this report is produced by `make all`; the matching CSV and JSON
 | Working signal generator + receiver | `radiocode generate`, `radiocode receive`. The clean demo mix is recovered at **81.9 dB** (Alpha) and **79.0 dB** (Bravo) SI-SDR. | ✅ |
 | Validate a small direct DFT | 19/19 numerical checks (max error **2.9·10⁻¹⁴**) and 7/7 analytic checks | ✅ §2 |
 | Verify the tone peaks of slide 9 | Measured 5500.00 / 6500.00 / 13000.00 / 15000.00 Hz with amplitude 0.250 (theory 0.25). No carrier line. | ✅ §2.3 |
-| 3 controlled experiments, one lead each, ≥3 settings × 3 trials, prediction first | E1 (10 settings), E2 (7), E3 (7 × 3 receiver variants); 3 trials each | ✅ §4 |
+| Controlled experiments, one led by each team member, ≥3 settings × 3 trials, prediction first | E1 (10 settings), E2 (7 settings); 3 trials each | ✅ §4 |
 | Waveforms, labelled spectra, performance plots | `results/**.png` | ✅ |
-| Difficult / failed cases and their causes | Overlapping spectra (E1), naive filter (E3), 90° carrier phase and carrier frequency offset (X1, X2) | ✅ §5 |
+| Difficult / failed cases and their causes | Overlapping spectra (E1), 90° carrier phase and carrier frequency offset (X1, X2) | ✅ §5 |
 | Assigned mix: both codes and audio | Pipeline is ready. **Codes go in [CODES.md](CODES.md) once the file arrives.** | ⏳ §3 |
 
 ---
@@ -37,13 +37,13 @@ Every number in this report is produced by `make all`; the matching CSV and JSON
 2. **Band-limit to 0–B.** A 90 dB Kaiser low-pass (pass 1.8 kHz, stop 2.0 kHz) does this, so the message really occupies 0–2 kHz.
 3. **DSB-SC:** `s(t) = x(t)·cos(2π fc t)`. Using the modulation theorem, `S(f) = ½[X(f − fc) + X(f + fc)]`.
 4. **Sum the stations.** Optionally add white Gaussian noise. Its level is defined as the **SNR inside the receiving station's band**, because that is the SNR the receiver actually experiences.
-5. **Quantise to 16-bit PCM**, the same format as the instructor's files. This turns out to matter in E3.
+5. **Quantise to 16-bit PCM**, the same format as the instructor's files.
 
 ### 1.3 Receiver (slide 10)
 
 | stage | operation | why |
 |---|---|---|
-| ① channel select | Kaiser band-pass fc ± 2 kHz, 80 dB, 483 taps | Removes the other station before the nonlinear-looking multiply. Provides a second line of defence in E3. |
+| ① channel select | Kaiser band-pass fc ± 2 kHz, 80 dB, 483 taps | Removes the other station before the multiply, as a second line of defence behind the LPF. |
 | ② mix | `v(t) = y(t)·2cos(2π fc t) = x(t) + x(t)·cos(4π fc t)` | Moves the wanted copy back to 0 Hz. The factor 2 restores unit gain. |
 | ③ low-pass | Kaiser, pass 2.0 kHz, stop 2.5 kHz, 80 dB, 483 taps | Keeps 0–B and rejects the copy at 2fc and every other station |
 | delay compensation | Linear phase means a constant delay of (483−1)/2 = 241 samples, which we remove | Output is time-aligned with the clean target, so the scoring is fair |
@@ -69,7 +69,7 @@ SI-SDR = 10·log10( ‖αx‖² / ‖x̂ − αx‖² ),   α = ⟨x̂, x⟩ / �
 
 It ignores overall gain and sign. A playback-volume difference, or a 180° phase flip, does not change what you hear, so it should not change the score. Everything else counts as error: noise, the other station leaking in, filter distortion, and quantisation.
 
-To find **which** error dominates, we use the receiver's linearity. We feed each component (wanted station, unwanted station, noise, quantisation error) through the receiver **separately** and compare output powers. This gives the output SIR, SNR and SQNR.
+To find **which** error dominates, we use the receiver's linearity. We feed each component (wanted station, unwanted station, noise) through the receiver **separately** and compare output powers. This gives the output SIR and SNR.
 
 ---
 
@@ -125,7 +125,7 @@ The amplitude is 0.25 because cos·cos = ½[cos(diff) + cos(sum)], and the one-s
 
 1. Put the instructor's file in `data/assigned/`.
 2. Run `radiocode receive data/assigned/<file>.wav --play`. The receiver first checks fs = 48 kHz and the 20 s duration, then writes the recovered audio and the stage plots.
-3. Write both codes, heard independently by all three students, in [CODES.md](CODES.md). Repeat with the noisy version: the codes must match.
+3. Write both codes, heard independently by both team members, in [CODES.md](CODES.md). Repeat with the noisy version: the codes must match.
 4. The demo stand-in (`make demo`, seed 2026, codes Alpha **81063**, Bravo **40363**) is recovered at:
    - clean: 81.9 / 79.0 dB SI-SDR;
    - noisy (5 dB band SNR): 7.6 / 7.7 dB. Theory predicts 7.6 dB (§4.2).
@@ -149,7 +149,7 @@ The amplitude is 0.25 because cos·cos = ½[cos(diff) + cos(sum)], and the one-s
 - Plots show the mean, the min–max range and the individual trials.
 - Example audio for each setting is in `audio/`.
 
-### 4.1 E1 — Carrier separation (lead: Student 1)
+### 4.1 E1 — Carrier separation (lead: Rixsitillaeva Lobar)
 
 **Question.** When do the channels become hard to separate? Alpha stays at 6 kHz; Bravo moves to 6 kHz + Δ.
 
@@ -166,7 +166,7 @@ The amplitude is 0.25 because cos·cos = ½[cos(diff) + cos(sum)], and the one-s
 ![E1](results/experiments/e1_carrier_separation/result.png)
 
 **Explanation.**
-- **Δ ≥ 4.5 kHz.** The SIR exceeds 130 dB, so interference is effectively absent. The SI-SDR plateau of about 86 dB is set by **16-bit quantisation**, not by Bravo (compare the float run in E3, which reaches 99 dB).
+- **Δ ≥ 4.5 kHz.** The SIR exceeds 130 dB, so interference is effectively absent. The SI-SDR plateau of about 86 dB is set by the **16-bit quantisation** of the WAV file, not by Bravo.
 - **4.25 kHz.** Bravo enters the LPF's transition band, giving partial attenuation (78 dB).
 - **≤ 4.0 kHz.** The bands overlap, and from here on SI-SDR equals SIR. Interference is the only error left, and it grows as more of Bravo's spectrum enters 0–2 kHz.
 
@@ -176,7 +176,7 @@ The decline is gradual rather than a cliff because speech energy is concentrated
 
 **Failure case (Δ = 2 kHz, `spectrogram_worst.png`).** Bravo is now only 5 dB below Alpha in the output. Its lower sideband (fc_B − f) maps to (Δ − f) after mixing, so it is **frequency-inverted**. Bravo's voice comes through as scrambled, inverted speech on top of Alpha. This is the same effect as the classic speech-inversion scrambler.
 
-### 4.2 E2 — Noise level (lead: Student 2)
+### 4.2 E2 — Noise level (lead: Xayitmetova Malika)
 
 **Prediction (written before the run).** In coherent DSB-SC, only the in-phase noise component survives the mixer, while the signal power doubles (x²/2 → x²). So SNR_out = SNR_band + 3.01 dB. The LPF's real equivalent noise bandwidth (ENBW) is 2201 Hz rather than B = 2000 Hz, which costs 0.42 dB, giving a predicted **+2.59 dB**. The slope should be 1 dB per dB, and there should be **no threshold effect**, unlike envelope-detected AM.
 
@@ -189,37 +189,11 @@ The decline is gradual rather than a cliff because speech energy is concentrated
 
 **Explanation.** Measured minus theory is **+0.08 dB on average, and at most 0.12 dB** over 21 trials. The trial-to-trial spread is below 0.1 dB. The small positive bias exists because the channel BPF and the LPF in cascade remove slightly more noise than the LPF's ENBW alone predicts. There is no threshold: performance degrades smoothly and linearly.
 
-**Listening (team to complete).** Play `results/experiments/e2_noise_level/audio/*.wav` and fill in the table. Do this blind: one student plays the files in random order and the others write down the digits they hear.
+**Listening (team to complete).** Play `results/experiments/e2_noise_level/audio/*.wav` and fill in the table. Do this blind: one of us plays the files in random order and the other writes down the digits she hears.
 
 | band SNR (dB) | 30 | 10 | 5 | 0 | −5 | −10 |
 |---|---|---|---|---|---|---|
 | digits correct (of 5) | | | | | | |
-
-### 4.3 E3 — Neighbour-channel strength (lead: Student 3)
-
-**Prediction (written before the run).**
-- **Filters are not the limit.** After mixing, Bravo lands at 8 ± 2 kHz and 20 ± 2 kHz. Both are deep in the stop-band of an 80 dB BPF followed by an 80 dB LPF.
-- **The 16-bit file is the limit.** The WAV is peak-normalised to the loud Bravo, so Alpha gets about G dB fewer bits. Expect a loss of 1 dB per dB of G.
-- **Diagnostic (i), float mixture:** should not degrade.
-- **Diagnostic (ii), naive 31-tap rectangular LPF with no BPF:** should leak audibly at G ≈ 0–10 dB.
-
-| G (dB) | 0 | 10 | 20 | 30 | 40 | 50 | 60 |
-|---|---|---|---|---|---|---|---|
-| **baseline, 16-bit**: SI-SDR | 85.9 | 79.4 | 70.6 | 60.7 | 50.7 | 40.7 | 30.6 |
-| ↳ output SQNR (quantisation only) | 86.1 | 79.5 | 70.6 | 60.7 | 50.7 | 40.7 | 30.6 |
-| ↳ output SIR (Bravo leakage only) | 149.9 | 139.9 | 129.9 | 119.9 | 109.9 | 99.9 | 89.9 |
-| **same receiver, float mix**: SI-SDR | 99.1 | 99.1 | 99.1 | 99.0 | 98.6 | 96.0 | 89.2 |
-| **naive LPF, no BPF**: SI-SDR | 28.6 | 22.7 | 13.5 | 3.5 | −6.5 | −16.5 | −26.5 |
-| ↳ output SIR | 33.5 | 23.5 | 13.5 | 3.5 | −6.5 | −16.5 | −26.5 |
-
-![E3](results/experiments/e3_neighbour_strength/result.png)
-
-**Explanation.**
-- **Baseline.** The decomposition settles the cause: SI-SDR equals SQNR to within 0.2 dB, while the SIR is 60–120 dB higher. **The loss is entirely 16-bit quantisation, falling exactly 1 dB per dB.** Even at G = 60 dB (Bravo a million times more powerful), Alpha is still at 30 dB, which is perfectly intelligible.
-- **Float mixture.** Quantisation is removed, so the true filter-leakage floor appears: SIR = 149.9 − G dB, reaching 89 dB at G = 60.
-- **Naive receiver.** This is the **failure case**. With a rectangular window the stop-band is only about 21 dB, and without the BPF there is no second line of defence. Leakage follows SIR = 33.5 − G. Bravo is as loud as Alpha at G ≈ 33 dB and drowns it beyond that. At G = 0 the SI-SDR (28.6 dB) is even below the SIR (33.5 dB). The rest is linear distortion: a 31-tap filter has a sloping pass-band that attenuates Alpha's upper formants.
-
-**Prediction vs outcome.** The prediction was partly wrong. We expected the quantisation loss to begin "once G exceeds ~20 dB". In fact it is visible from G = 0: at G = 0 the baseline already sits at 86 dB, against 99 dB for the float version. Quantisation is the dominant error source at *every* level. It just doesn't matter in practice until G is far above 60 dB.
 
 ---
 
@@ -228,10 +202,8 @@ The decline is gradual rather than a cliff because speech energy is concentrated
 | case | symptom | cause (verified) | remedy |
 |---|---|---|---|
 | Δ < 4 kHz (E1) | Bravo's voice, inverted, audible in Alpha | spectral overlap; no LTI filter can separate overlapping spectra | wider carrier spacing (≥ 2B + filter transition) |
-| naive filter, loud neighbour (E3) | Bravo leaks in from G ≈ 20 dB | 21 dB stop-band and no channel BPF | proper FIR design (Kaiser, 80 dB) plus a channel BPF |
 | carrier phase 90° (X1) | **silent output** | output is x·cos θ = 0 | blind phase estimation (§6) |
 | carrier off by 0.1 Hz (X2) | speech fades in and out every 5 s | output is x·cos(2πΔf·t) | blind frequency estimation (§6) |
-| 16-bit file with a 60 dB louder neighbour | quality falls to 30 dB | quantisation; Alpha gets about 10 fewer bits | more bits, or AGC per station before mixing |
 
 ---
 
@@ -254,12 +226,12 @@ Slide 10 assumes a known carrier **frequency, phase and sample origin**. We test
 | X1: phase error θ | 0° | 30° | 60° | 80° | 90° |
 |---|---|---|---|---|---|
 | predicted loss 20·log10\|cos θ\| | 0 | −1.25 | −6.02 | −15.2 | −∞ |
-| known-carrier receiver (dB) | 32.68 | 31.41 (−1.27) | 26.66 (−6.02) | 17.44 (−15.24) | **−53.2** |
-| blind receiver (dB) | 32.68 | 32.67 | 32.67 | 32.68 | 32.66 |
+| known-carrier receiver (dB) | 32.65 | 31.42 (−1.23) | 26.62 (−6.03) | 17.46 (−15.19) | **−62.3** |
+| blind receiver (dB) | 32.65 | 32.66 | 32.67 | 32.66 | 32.67 |
 
 | X2: frequency error Δf | 0 | 0.1 Hz | 0.5 Hz | 2 Hz | 10 Hz |
 |---|---|---|---|---|---|
-| known-carrier receiver (dB) | 32.7 | **−14.9** | −17.0 | −24.0 | −33.3 |
+| known-carrier receiver (dB) | 32.7 | **−14.9** | −17.0 | −24.1 | −33.2 |
 | blind receiver (dB) | 32.7 | 32.7 | 32.7 | 32.7 | 32.7 |
 
 The measured phase loss matches 20·log10|cos θ| to within 0.04 dB. A carrier just 0.1 Hz off already destroys the known-carrier output; the blind receiver is unaffected. Plots are in `results/experiments/x1_*` and `x2_*`.
@@ -269,7 +241,7 @@ The measured phase loss matches 20·log10|cos θ| to within 0.04 dB. A carrier j
 ## 7. Reproducibility
 
 - `make setup && make all` regenerates every figure, table and audio file. The seeds are fixed.
-- `make test` runs 21 unit tests. Each pins down one claim of this report: DFT correctness, peak locations, filter specification, the +3 dB coherent gain, the cos θ loss, aliased-carrier estimation, the quantisation slope, and the overlap failure.
+- `make test` runs 20 unit tests. Each pins down one claim of this report: DFT correctness, peak locations, filter specification, the +3 dB coherent gain, the cos θ loss, aliased-carrier estimation and the overlap failure.
 - Environment used: Python 3.11, numpy 2.4, scipy 1.17, matplotlib 3.11, macOS `say` for speech.
 
 ## 8. Limitations and next steps

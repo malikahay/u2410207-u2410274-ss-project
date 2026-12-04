@@ -71,7 +71,7 @@ def transmit(
     noise_band_snr_db : SNR measured inside the reference station's band
         (fc - B .. fc + B), i.e. what a receiver tuned to that station sees.
     pcm16 : pass the mixture through 16-bit quantisation, as happens when it
-        is stored as a PCM WAV file (matters for very loud neighbours).
+        is stored as a PCM WAV file.
     """
     rng = rng or np.random.default_rng()
     n = next(iter(messages.values())).size

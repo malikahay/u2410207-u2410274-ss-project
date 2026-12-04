@@ -1,13 +1,14 @@
 # Contributions and AI-use statement
 
-## Contributions (fill in honestly; each student must be able to explain every line they list)
+## Contributions (fill in honestly; each of us must be able to explain every line we list)
 
-| student | led experiment | other contributions |
-|---|---|---|
-| Student 1 | E1 – carrier separation | e.g. DFT validation (`dft.py`), tone verification |
-| Student 2 | E2 – noise level | e.g. transmitter / noise model, listening test |
-| Student 3 | E3 – neighbour strength | e.g. filter design (`filters.py`), quantisation analysis |
-| all | X1/X2 extensions, presentation | |
+Team **Cherry Cult** (two members): one controlled experiment led by each of us.
+
+| student | ID | led experiment | other contributions |
+|---|---|---|---|
+| Rixsitillaeva Lobar | U2410207 | E1 – carrier separation | e.g. DFT validation (`dft.py`), tone verification |
+| Xayitmetova Malika | U2410275 | E2 – noise level | e.g. transmitter / noise model, listening test |
+| both | | X1/X2 extensions | presentation, report |
 
 ## AI use
 
@@ -16,7 +17,7 @@ it drafted the code structure, the experiment runner, the plotting code and a fi
 
 What the team did to verify it (edit to match what you actually did):
 - re-derived the key formulas by hand (modulation theorem, +3 dB coherent gain, cos θ phase loss, ENBW, 2fc aliasing);
-- ran `make test` (21 tests) and `make all`, and checked every number in REPORT.md against `results/**/summary.csv`;
+- ran `make test` (20 tests) and `make all`, and checked every number in REPORT.md against `results/**/summary.csv`;
 - listened to the recovered audio and filled in the listening table and CODES.md ourselves, without AI;
 - changed predictions/explanations where our own understanding differed.
 

@@ -34,7 +34,7 @@ from typing import Literal
 
 import numpy as np
 
-from .filters import FIR, kaiser_bandpass, kaiser_lowpass, naive_lowpass
+from .filters import FIR, kaiser_bandpass, kaiser_lowpass
 from .messages import time_axis
 
 
@@ -44,7 +44,6 @@ class ReceiverConfig:
     transition_hz: float = 500.0  # LPF/BPF transition width
     stopband_db: float = 80.0  # Kaiser design target
     channel_bandpass: bool = True  # select the station before mixing
-    lowpass: Literal["kaiser", "naive"] = "kaiser"
     phase_mode: Literal["known", "blind"] = "known"
     search_hz: float = 50.0  # blind mode: carrier search range around nominal
     block_s: float = 0.25  # blind mode: phase-tracker block length
@@ -72,10 +71,7 @@ class CoherentReceiver:
         self.fs = fs
         self.cfg = config
         B, tw = config.message_bw, config.transition_hz
-        if config.lowpass == "kaiser":
-            self.lpf: FIR = kaiser_lowpass(B, B + tw, fs, config.stopband_db)
-        else:
-            self.lpf = naive_lowpass(B + tw / 2, fs)
+        self.lpf: FIR = kaiser_lowpass(B, B + tw, fs, config.stopband_db)
         self._bpf_cache: dict[float, FIR] = {}
 
     def bandpass(self, fc: float) -> FIR:

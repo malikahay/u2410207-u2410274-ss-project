@@ -118,7 +118,7 @@ def _run_carrier_sep(sep_khz, trial, msgs, rng) -> TrialOutput:
 
 E1 = Experiment(
     key="e1_carrier_separation",
-    lead="Student 1",
+    lead="Rixsitillaeva Lobar",
     factor="Carrier separation Δ = f_Bravo − f_Alpha (Alpha fixed at 6 kHz)",
     question="When do the channels become hard to separate?",
     prediction=(
@@ -159,7 +159,7 @@ _LPF = CoherentReceiver(SPEC.fs, BASE_RX).lpf
 
 E2 = Experiment(
     key="e2_noise_level",
-    lead="Student 2",
+    lead="Xayitmetova Malika",
     factor="Channel noise level (white Gaussian), stated as SNR inside Alpha's band 4–8 kHz",
     question="How does noise affect the recovered speech?",
     prediction=(
@@ -176,59 +176,6 @@ E2 = Experiment(
     x_label="Input SNR in Alpha's band (dB)",
     run_trial=_run_noise,
     plot_kwargs=dict(invert_x=True),
-)
-
-
-# ============================================================================ E3
-
-_E3_SERIES = {
-    "Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)": (BASE_RX, True),
-    "same receiver, float mixture (no 16-bit quantisation)": (BASE_RX, False),
-    "naive 31-tap LPF, no BPF, 16-bit WAV": (replace(BASE_RX, lowpass="naive", channel_bandpass=False), True),
-}
-
-
-def _run_neighbour(gain_db, trial, msgs, rng) -> TrialOutput:
-    rows, audio = [], {}
-    base = {"bravo_gain_db": gain_db, "trial": trial}
-    for name, (cfg, pcm) in _E3_SERIES.items():
-        tx = transmit(_audios(msgs), _stations(bravo_gain_db=gain_db), SPEC.fs, SPEC.message_bw, pcm16=pcm,
-                      rng=np.random.default_rng(rng.integers(1 << 31)))
-        rx = CoherentReceiver(SPEC.fs, cfg)
-        y = rx.demodulate(tx.mixture, 6000.0).audio
-        ya = rx.demodulate(tx.components["alpha"], 6000.0).audio
-        yb = rx.demodulate(tx.components["bravo"], 6000.0).audio
-        # whatever is left after removing both stations' contributions is quantisation noise
-        rows.append(_score(base, name, y, msgs, "alpha",
-                           sir_db=power_ratio_db(ya, yb),
-                           sqnr_db=power_ratio_db(ya, y - ya - yb) if pcm else float("nan")))
-        if not audio:
-            audio = {"alpha_out": y, "mixture": tx.mixture}
-        elif "naive" in name:
-            audio["alpha_out_naive"] = y
-    return TrialOutput(rows, audio)
-
-
-E3 = Experiment(
-    key="e3_neighbour_strength",
-    lead="Student 3",
-    factor="Bravo transmit level relative to Alpha (carriers fixed at 6 / 14 kHz)",
-    question="Can a loud adjacent station leak into the output?",
-    prediction=(
-        "After mixing, Bravo sits at 8 ± 2 kHz and 20 ± 2 kHz, i.e. ≥ 3.5 kHz inside the LPF stop-band. "
-        "With an 80 dB Kaiser LPF plus an 80 dB channel band-pass, leakage should stay below "
-        "≈ −(80 + 80 − G) dB, i.e. invisible for every G tested. Prediction: the real limit is "
-        "the 16-bit WAV file, not the filters. The file is normalised to the loud Bravo peak, so "
-        "Alpha is coded with ~G dB fewer bits: the quantisation-noise floor (~6 dB per bit) rises "
-        "1 dB per dB of G and output SI-SDR should fall ~1 dB/dB once G exceeds ~20 dB. "
-        "Diagnostics: (i) the same receiver on a float (unquantised) mixture should NOT degrade; "
-        "(ii) a naive 31-tap rectangular-window LPF (~21 dB stop-band) without the channel "
-        "band-pass should leak audibly already at G ≈ 0–10 dB."
-    ),
-    settings=[0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0],
-    x_key="bravo_gain_db",
-    x_label="Bravo level relative to Alpha G (dB)",
-    run_trial=_run_neighbour,
 )
 
 
@@ -298,7 +245,7 @@ X2 = Experiment(
     run_trial=_run_freq,
 )
 
-EXPERIMENTS: dict[str, Experiment] = {e.key: e for e in (E1, E2, E3, X1, X2)}
+EXPERIMENTS: dict[str, Experiment] = {e.key: e for e in (E1, E2, X1, X2)}
 
 
 # ============================================================================ runner
@@ -368,7 +315,7 @@ def _summarise(exp: Experiment, rows: list[dict]) -> list[dict]:
             row = {"series": s, exp.x_key: x, "n": len(v), "si_sdr_mean": round(float(v.mean()), 2),
                    "si_sdr_min": round(float(v.min()), 2), "si_sdr_max": round(float(v.max()), 2),
                    "si_sdr_std": round(float(v.std(ddof=1)), 2) if len(v) > 1 else 0.0}
-            for extra in ("sir_db", "sqnr_db", "measured_out_snr_db"):
+            for extra in ("sir_db", "measured_out_snr_db"):
                 if extra in sel[0]:
                     row[f"{extra}_mean"] = round(float(np.mean([r[extra] for r in sel])), 2)
             out.append(row)

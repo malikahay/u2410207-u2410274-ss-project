@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 from radiocode import dft
-from radiocode.audio_io import quantize_pcm16, read_wav, write_wav
+from radiocode.audio_io import read_wav, write_wav
 from radiocode.filters import kaiser_bandpass, kaiser_lowpass
 from radiocode.messages import message_bandlimiter, tone
 from radiocode.metrics import coherent_snr_theory_db, si_sdr_db
@@ -160,16 +160,3 @@ def test_wav_roundtrip(tmp_path):
     assert fs == FS and y.size == x.size
     assert si_sdr_db(x, y) > 80
 
-
-def test_quantization_floor_scales_with_neighbour_level():
-    """Loud neighbour -> fewer bits for Alpha -> ~1 dB worse per dB of neighbour gain."""
-    a = dsb_sc(bl_noise(1), 6000.0, FS)
-    b = dsb_sc(bl_noise(2), 14000.0, FS)
-    res = []
-    for g in (20.0, 40.0):
-        mix = a + 10 ** (g / 20) * b
-        q = quantize_pcm16(mix) - mix
-        rx = CoherentReceiver(FS)
-        res.append(10 * np.log10(np.mean(rx.demodulate(a, 6000.0).audio ** 2)
-                                 / np.mean(rx.demodulate(q, 6000.0).audio ** 2)))
-    assert res[0] - res[1] == pytest.approx(20.0, abs=1.5)

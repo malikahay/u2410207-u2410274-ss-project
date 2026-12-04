@@ -1,6 +1,6 @@
 {
   "key": "e2_noise_level",
-  "lead": "Student 2",
+  "lead": "Xayitmetova Malika",
   "factor": "Channel noise level (white Gaussian), stated as SNR inside Alpha's band 4\u20138 kHz",
   "question": "How does noise affect the recovered speech?",
   "prediction": "Coherent DSB-SC detection: the in-phase noise component survives, the quadrature one is rejected, while the signal power doubles, so SNR_out = SNR_band + 3.0 dB. The LPF's real noise bandwidth (2201 Hz) is a bit wider than B = 2000 Hz, costing 0.42 dB. Prediction: output SI-SDR follows a straight line of slope 1 dB/dB, about +2.5 dB above the input SNR, with no threshold effect (unlike envelope detection of AM). Speech should remain understandable down to roughly 0 dB band SNR and be very hard to follow at \u221210 dB.",

@@ -10,7 +10,7 @@ help:
 	@echo "make dft          validate the direct DFT          -> results/dft"
 	@echo "make tones        slide-9 tone test                 -> results/tones"
 	@echo "make demo         generate + receive a demo mix     -> data/demo, results/demo_*"
-	@echo "make experiments  E1-E3 + extensions                -> results/experiments"
+	@echo "make experiments  E1, E2 + extensions               -> results/experiments"
 	@echo "make receive MIX=path/to/assigned.wav   recover the instructor's mix"
 	@echo "make all          everything above"
 

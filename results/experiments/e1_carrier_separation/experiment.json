@@ -1,6 +1,6 @@
 {
   "key": "e1_carrier_separation",
-  "lead": "Student 1",
+  "lead": "Rixsitillaeva Lobar",
   "factor": "Carrier separation \u0394 = f_Bravo \u2212 f_Alpha (Alpha fixed at 6 kHz)",
   "question": "When do the channels become hard to separate?",
   "prediction": "Each station occupies fc \u00b1 B (B = 2 kHz), so the spectra touch when \u0394 = 2B = 4 kHz. After mixing with 2cos(2\u03c0\u00b76k\u00b7t), Bravo lands at \u0394 \u00b1 B; it stays outside the LPF (pass 2.0 kHz, stop 2.5 kHz) while \u0394 \u2212 B \u2265 2.5 kHz, i.e. \u0394 \u2265 4.5 kHz. Prediction: a flat plateau limited only by the filters for \u0394 \u2265 4.5 kHz, a gradual drop between 4.5 and 4 kHz (only the filter's transition band is hit), and a steep collapse below 4 kHz because the spectra overlap and NO linear filter can separate overlapping spectra. Because speech energy is concentrated below ~1 kHz, the collapse is predicted to become severe only once Bravo's strong low-frequency part (fc_B \u2212 1 kHz) enters Alpha's band, around \u0394 \u2248 3 kHz.",
