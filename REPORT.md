@@ -17,7 +17,7 @@ Every number in this report is produced by `make all`; the matching CSV and JSON
 | 3 controlled experiments (two-person team: E1 and E2 led individually, E3 jointly), ≥3 settings × 3 trials, prediction first | E1 (10 settings), E2 (7), E3 (7 × 3 receiver variants); 3 trials each | ✅ §4 |
 | Waveforms, labelled spectra, performance plots | `results/**.png` | ✅ |
 | Difficult / failed cases and their causes | Overlapping spectra (E1), naive filter (E3), 90° carrier phase and carrier frequency offset (X1, X2) | ✅ §5 |
-| Assigned mix: both codes and audio | Pipeline is ready. **Codes go in [CODES.md](CODES.md) once the file arrives.** | ⏳ §3 |
+| Assigned mix: both codes and audio | Folder 6: **Alpha 56323, Bravo 29448**; audio in `results/received/` ([CODES.md](CODES.md)) | ✅ §3 |
 
 ---
 
@@ -126,6 +126,19 @@ The amplitude is 0.25 because cos·cos = ½[cos(diff) + cos(sum)], and the one-s
 1. Put the instructor's file in `data/assigned/`.
 2. Run `radiocode receive data/assigned/<file>.wav --play`. The receiver first checks fs = 48 kHz and the 20 s duration, then writes the recovered audio and the stage plots.
 3. Write both codes, heard independently by both team members, in [CODES.md](CODES.md). Repeat with the noisy version: the codes must match.
+**Result for our mix (folder 6):**
+
+| | Alpha (6 kHz) | Bravo (14 kHz) |
+|---|---|---|
+| **code** | **56323** | **29448** |
+| energy fraction in band (clean) | 50.1% | 49.9% |
+| blind carrier estimate | 6000.00000 Hz, phase ≈ 0 | 14000.00001 Hz, phase ≈ 0 |
+| noisy (0 dB full-band) vs clean recovery | 7.47 dB SI-SDR | 7.42 dB SI-SDR |
+
+The professor's 0 dB is measured over the full 0–24 kHz band, with noise power equal to the combined power of both stations. Each station carries half that power, and its 4 kHz band holds 4/24 of the noise. So the in-band SNR is 10·log10(0.5 / (4/24)) = **4.77 dB**, and §4.2 predicts an output of 4.77 + 2.59 = **7.36 dB**. Measured: 7.42–7.47 dB.
+
+Figures: `results/received/mixture_clean/` (spectrum at every stage, waveforms, spectrograms) and `results/received/mixture_noisy_0dB/`.
+
 4. The demo stand-in (`make demo`, seed 2026, codes Alpha **81063**, Bravo **40363**) is recovered at:
    - clean: 81.9 / 79.0 dB SI-SDR;
    - noisy (5 dB band SNR): 7.6 / 7.7 dB. Theory predicts 7.6 dB (§4.2).
