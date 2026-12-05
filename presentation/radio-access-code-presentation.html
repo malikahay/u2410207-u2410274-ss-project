@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Radio Access-Code Challenge — Team presentation</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>:root {
+  --paper: #F4F3EF;
+  --ink: #15171A;
+  --muted: #5E636B;
+  --line: #D6D3CB;
+  --alpha: #1F6F8B;
+  --bravo: #B5472F;
+  --night-text: #F4F3EF;
+  --night-muted: #A9ADB3;
+}
+
+body { font-family: 'IBM Plex Sans', Arial, sans-serif; color: #15171A; }
+
+section {
+  padding: 128px 128px 160px;
+  background: #F4F3EF;
+  color: #15171A;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+section.dark { background: #15171A; color: #F4F3EF; }
+
+h1 { font-size: 120px; font-weight: 500; line-height: 1.02; letter-spacing: -3px; margin: 0; }
+h2 { font-size: 64px; font-weight: 500; line-height: 1.08; letter-spacing: -1.5px; margin: 0; }
+h3 { font-size: 28px; font-weight: 600; line-height: 1.25; margin: 0; }
+p  { font-size: 28px; line-height: 1.4; margin: 0; }
+
+.head { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: 1px; color: #5E636B; }
+.dark .eyebrow { color: #A9ADB3; }
+.lead { font-size: 40px; line-height: 1.3; color: #5E636B; }
+.dark .lead { color: #C9CCD1; }
+.note { font-size: 24px; line-height: 1.4; color: #5E636B; }
+.dark .note { color: #A9ADB3; }
+.mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
+.alpha { color: #1F6F8B; }
+.bravo { color: #B5472F; }
+
+/* footer: one pinned row */
+.foot { position: absolute; left: 128px; top: 960px; width: 1664px; display: flex; justify-content: space-between; }
+.foot p { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; color: #5E636B; }
+.dark .foot p { color: #A9ADB3; }
+
+/* figures from the project's results/ */
+.fig { background: #FFFFFF; border: 1px solid #D6D3CB; padding: 16px; display: flex; }
+.fig img { object-fit: contain; }
+
+/* two columns: text left, figure right */
+.split { display: grid; grid-template-columns: 560px 1040px; gap: 64px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 32px; }
+
+/* key / value rows with hairlines */
+.rows { display: flex; flex-direction: column; }
+.row { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid #D6D3CB; }
+.row .k { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; color: #5E636B; padding-top: 4px; }
+.row .v { font-size: 28px; }
+
+/* a number with its label */
+.stat { display: flex; flex-direction: column; gap: 4px; padding-top: 20px; border-top: 1px solid #D6D3CB; }
+.stat .num { font-size: 64px; font-weight: 500; letter-spacing: -1.5px; line-height: 1.1; }
+.stat .lbl { font-size: 24px; color: #5E636B; line-height: 1.35; }
+
+/* block diagram */
+.chain { display: flex; align-items: center; gap: 0; }
+.blk { border: 2px solid #15171A; padding: 20px 24px; background: #FBFAF7; }
+.blk p { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.3; }
+.blk.hi { border-color: #1F6F8B; }
+.chain x-connector { width: 56px; height: 2px; color: #15171A; }
+.tag { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 24px; color: #5E636B; width: 200px; }
+
+/* tables */
+table { font-size: 26px; color: #15171A; width: 100%; }
+
+/* code cards */
+.codes { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.code { border-top: 6px solid #1F6F8B; padding-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+.code.b { border-top-color: #B5472F; }
+.code .digits { font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 120px; font-weight: 500; letter-spacing: 12px; line-height: 1.1; }
+
+/* arrival */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.in { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+@page { size: 1920px 1080px; margin: 0; }
+html, body { margin: 0; padding: 0; background: #ccc; }
+section { width: 1920px; height: 1080px; box-sizing: border-box; position: relative; overflow: hidden; page-break-after: always; break-after: page; margin: 0 auto; }
+aside { display: none; }
+.in { animation: none !important; }
+@media screen { section { margin: 24px auto; box-shadow: 0 2px 12px rgba(0,0,0,.2); } }
+</style></head><body>
+<section id="cover" class="dark" style="justify-content:space-between; padding:128px;" data-transition="fade">
+<p class="eyebrow">CHERRY CULT · SIGNALS AND SYSTEMS · FALL 2026 · OPTION B</p>
+<div class="head in" style="--i:1; gap:32px;">
+<h1>Two stations.<br>One signal.</h1>
+<p class="lead">Recovering spoken access codes from a DSB-SC radio mix.</p>
+</div>
+<div class="in" style="--i:3; display:flex; flex-direction:column; gap:20px;">
+<svg aria-label="Spectrum sketch: Alpha band around 6 kHz and Bravo band around 14 kHz on a 0 to 24 kHz axis" width="1664" height="120" viewBox="0 0 1664 120"><path d="M0 118 H1664" stroke="#3A3D42" stroke-width="2"/><path d="M277 118 C290 40 300 30 330 36 C360 44 380 22 416 18 C452 22 472 44 502 36 C532 30 542 40 555 118 Z" fill="#1F6F8B"/><path d="M832 118 C845 46 855 36 885 42 C915 50 935 26 971 22 C1007 26 1027 50 1057 42 C1087 36 1097 46 1109 118 Z" fill="#B5472F"/></svg>
+<div style="display:flex; justify-content:space-between;">
+<p class="eyebrow">ALPHA 6 kHz · BRAVO 14 kHz · fs 48 kHz</p>
+<p class="eyebrow">RIXSITILLAEVA LOBAR · XAYITMETOVA MALIKA</p>
+</div>
+</div>
+<aside>Open with the one-line task: two radio stations share one recorded signal, each speaks a five-digit code, and we have to pull both codes out. The sketch at the bottom is the spectrum we work with: Alpha around 6 kHz, Bravo around 14 kHz.</aside>
+</section>
+
+<section id="task" data-transition="fade">
+<div class="head">
+<p class="eyebrow">01 · TASK</p>
+<h2>One file, two voices, two codes</h2>
+</div>
+<div class="in" style="--i:1; position:relative; width:1664px; height:300px;">
+<p style="position:absolute; left:277px; top:20px; width:278px; text-align:center; font-weight:600;" class="alpha">Alpha · 6 kHz</p>
+<p style="position:absolute; left:832px; top:20px; width:277px; text-align:center; font-weight:600;" class="bravo">Bravo · 14 kHz</p>
+<div style="position:absolute; left:277px; top:80px; width:278px; height:120px; background:#1F6F8B;"></div>
+<div style="position:absolute; left:832px; top:80px; width:277px; height:120px; background:#B5472F;"></div>
+<p class="note" style="position:absolute; left:555px; top:124px; width:277px; text-align:center;">4 kHz guard</p>
+<div style="position:absolute; left:0px; top:200px; width:1664px; height:2px; background:#15171A;"></div>
+<p class="note mono" style="position:absolute; left:0px; top:220px; width:120px;">0</p>
+<p class="note mono" style="position:absolute; left:237px; top:220px; width:80px; text-align:center;">4</p>
+<p class="note mono" style="position:absolute; left:515px; top:220px; width:80px; text-align:center;">8</p>
+<p class="note mono" style="position:absolute; left:792px; top:220px; width:80px; text-align:center;">12</p>
+<p class="note mono" style="position:absolute; left:1069px; top:220px; width:80px; text-align:center;">16</p>
+<p class="note mono" style="position:absolute; left:1304px; top:220px; width:360px; text-align:right;">24 kHz = fs/2</p>
+</div>
+<div class="in" style="--i:2; display:grid; grid-template-columns:1fr 1fr; column-gap:64px;">
+<div class="rows">
+<div class="row"><p class="k">INPUT</p><p class="v">20 s mono WAV, 48 000 samples/s</p></div>
+<div class="row"><p class="k">MESSAGE</p><p class="v">Speech in 0–2 kHz, 4 kHz wide after DSB-SC</p></div>
+</div>
+<div class="rows">
+<div class="row"><p class="k">CARRIERS</p><p class="v">Known: 6 kHz and 14 kHz</p></div>
+<div class="row"><p class="k">OUTPUT</p><p class="v">Recovered audio and both five-digit codes</p></div>
+</div>
+</div>
+<div class="foot"><p>Radio Access-Code Challenge</p><p>02</p></div>
+<aside>Each voice is limited to 2 kHz. DSB-SC doubles that to 4 kHz, so Alpha sits at 4–8 kHz and Bravo at 12–16 kHz, with a 4 kHz gap between them. The highest frequency is 16 kHz, below the 24 kHz Nyquist limit, so 48 kHz sampling is enough.</aside>
+</section>
+
+<section id="path" data-transition="fade">
+<div class="head">
+<p class="eyebrow">02 · SYSTEM</p>
+<h2>Signal path</h2>
+</div>
+<div style="display:flex; flex-direction:column; gap:40px;">
+<div class="chain in" style="--i:1;">
+<p class="tag">TRANSMIT</p>
+<div class="blk" style="flex:1;"><p>x(t)<br>speech 0–2 kHz</p></div>
+<svg aria-hidden="true" width="56" height="20" viewBox="0 0 56 20" style="flex:none"><path d="M2 10 H46" stroke="#15171A" stroke-width="2"/><path d="M44 4 L54 10 L44 16 Z" fill="#15171A"/></svg>
+<div class="blk" style="flex:1;"><p>× cos 2πfc·t<br>DSB-SC</p></div>
+<svg aria-hidden="true" width="56" height="20" viewBox="0 0 56 20" style="flex:none"><path d="M2 10 H46" stroke="#15171A" stroke-width="2"/><path d="M44 4 L54 10 L44 16 Z" fill="#15171A"/></svg>
+<div class="blk" style="flex:1;"><p>Σ stations<br>+ noise</p></div>
+<svg aria-hidden="true" width="56" height="20" viewBox="0 0 56 20" style="flex:none"><path d="M2 10 H46" stroke="#15171A" stroke-width="2"/><path d="M44 4 L54 10 L44 16 Z" fill="#15171A"/></svg>
+<div class="blk" style="flex:1;"><p>16-bit WAV<br>48 kHz</p></div>
+</div>
+<div class="chain in" style="--i:2;">
+<p class="tag">RECEIVE</p>
+<div class="blk hi" style="flex:1;"><p>BPF fc ± 2 kHz<br>selects a station</p></div>
+<svg aria-hidden="true" width="56" height="20" viewBox="0 0 56 20" style="flex:none"><path d="M2 10 H46" stroke="#15171A" stroke-width="2"/><path d="M44 4 L54 10 L44 16 Z" fill="#15171A"/></svg>
+<div class="blk hi" style="flex:1;"><p>× 2cos 2πfc·t<br>back to 0 Hz</p></div>
+<svg aria-hidden="true" width="56" height="20" viewBox="0 0 56 20" style="flex:none"><path d="M2 10 H46" stroke="#15171A" stroke-width="2"/><path d="M44 4 L54 10 L44 16 Z" fill="#15171A"/></svg>
+<div class="blk hi" style="flex:1;"><p>LPF 2 kHz<br>drops 2fc copy</p></div>
+<svg aria-hidden="true" width="56" height="20" viewBox="0 0 56 20" style="flex:none"><path d="M2 10 H46" stroke="#15171A" stroke-width="2"/><path d="M44 4 L54 10 L44 16 Z" fill="#15171A"/></svg>
+<div class="blk hi" style="flex:1;"><p>x̂(t)<br>play → code</p></div>
+</div>
+</div>
+<div class="in" style="--i:3; display:flex; flex-direction:column; gap:16px; padding-top:32px; border-top:1px solid #D6D3CB;">
+<p class="mono" style="font-size:32px;">x(t)·cos(2πfc·t) · 2cos(2πfc·t) = x(t) + x(t)·cos(4πfc·t)</p>
+<p class="note">Both filters: 483-tap Kaiser FIR, 80 dB stop-band, linear phase with the 241-sample delay removed.</p>
+</div>
+<div class="foot"><p>Radio Access-Code Challenge</p><p>03</p></div>
+<aside>The receiver multiplies by the same carrier again. Using cos times cos, we get the message back at 0 Hz plus a copy at twice the carrier. The low-pass filter keeps only the message. The band-pass filter in front removes the other station first, as a second line of defence.</aside>
+</section>
+
+<section id="shift" data-transition="fade">
+<div class="head">
+<p class="eyebrow">03 · FOURIER</p>
+<h2>Multiplication moves the spectrum</h2>
+</div>
+<div class="split">
+<div class="col in" style="--i:1;">
+<p class="mono" style="font-size:30px;">S(f) = ½ [X(f − fc) + X(f + fc)]</p>
+<div class="rows">
+<div class="row" style="grid-template-columns:200px 1fr;"><p class="k alpha">A · 500 Hz</p><p class="v mono">5500.00 / 6500.00 Hz</p></div>
+<div class="row" style="grid-template-columns:200px 1fr;"><p class="k bravo">B · 1 kHz</p><p class="v mono">13000.00 / 15000.00 Hz</p></div>
+</div>
+<p class="note">Measured peaks match the prediction exactly. Each has amplitude 0.25, and the bin at fc reads 10⁻¹⁵: the carrier is suppressed.</p>
+</div>
+<div class="fig in" style="--i:2; width:959px;">
+<img src="img/tones_tone_verification.png" alt="Spectrum of the tone test: peaks at 5.5, 6.5, 13 and 15 kHz, none at the carriers" style="width:927px; height:600px; object-fit:contain;">
+</div>
+</div>
+<div class="foot"><p>Radio Access-Code Challenge</p><p>04</p></div>
+<aside>Before using speech we checked the tone example from the brief. A 500 Hz tone on a 6 kHz carrier gives exactly two peaks, at 5.5 and 6.5 kHz. Amplitude 0.25 is one half from the product times one half from the one-sided view.</aside>
+</section>
+
+<section id="stages" style="gap:40px;" data-transition="fade">
+<div class="head">
+<p class="eyebrow">04 · RECEIVER, STAGE BY STAGE</p>
+<h2>Bravo through the receiver</h2>
+</div>
+<div style="display:grid; grid-template-columns:674px 926px; gap:64px; align-items:start;">
+<div class="fig in" style="--i:1; width:674px;">
+<img src="img/demo_clean_bravo_signal_path.png" alt="Four spectra: received mixture, after band-pass, after mixing with the folded copy at 20 kHz, recovered speech over the clean target" style="width:640px; height:638px; object-fit:contain;">
+</div>
+<div class="rows in" style="--i:2;">
+<div class="row" style="grid-template-columns:64px 1fr;"><p class="k">1</p><div><h3>Band-pass selects 12–16 kHz</h3><p class="note">Alpha drops below −100 dB before any multiplication.</p></div></div>
+<div class="row" style="grid-template-columns:64px 1fr;"><p class="k">2</p><div><h3>Mixing makes two copies</h3><p class="note">One at 0 Hz (the speech) and one at 2fc.</p></div></div>
+<div class="row" style="grid-template-columns:64px 1fr;"><p class="k bravo">3</p><div><h3 class="bravo">2fc = 28 kHz does not fit</h3><p class="note">It is above fs/2 = 24 kHz, so it folds to 48 − 28 = 20 kHz. The LPF removes it anyway, but a blind carrier search has to look there.</p></div></div>
+<div class="row" style="grid-template-columns:64px 1fr;"><p class="k">4</p><div><h3>Low-pass leaves the speech</h3><p class="note">The recovered spectrum lies on the clean target: 79 dB SI-SDR.</p></div></div>
+</div>
+</div>
+<div class="foot"><p>Radio Access-Code Challenge</p><p>05</p></div>
+<aside>Walk down the four panels. The interesting one is panel three: twice 14 kHz is 28 kHz, which our 48 kHz sampling cannot represent, so it shows up folded at 20 kHz. That is aliasing, and we had to handle it in the blind receiver.</aside>
+</section>
+
+<section id="dft" data-transition="fade">
+<div class="head">
+<p class="eyebrow">05 · DIRECT DFT</p>
+<h2>Our DFT, checked against numpy</h2>
+</div>
+<div class="split" style="grid-template-columns:560px 1012px;">
+<div class="col in" style="--i:1;">
+<div class="stat"><p class="num">19 / 19</p><p class="lbl">test signals match numpy.fft; worst error 2.9·10⁻¹⁴, which is round-off</p></div>
+<div class="stat"><p class="num">7 / 7</p><p class="lbl">analytic checks: impulse, DC, cosine, sine phase, shift theorem, symmetry, Parseval</p></div>
+<div class="stat"><p class="num">25 ms · 5 µs</p><p class="lbl">N = 512: our O(N²) loop against the O(N log N) FFT</p></div>
+</div>
+<div class="fig in" style="--i:2; width:1012px;">
+<img src="img/dft_dft_bins_phase_leakage.png" alt="DFT of an on-bin tone (one bin, phase 45 degrees) and an off-bin tone showing leakage, with and without a Hann window" style="width:980px; height:616px; object-fit:contain;">
+</div>
+</div>
+<div class="foot"><p>Radio Access-Code Challenge</p><p>06</p></div>
+<aside>X[m] is the sum of x[n] times e to the minus j 2 pi m n over N; bin m sits at m fs over N. On-bin tone: all energy in one bin, phase read directly. Off-bin tone k = 8.5: the window does not hold a whole number of periods, so the DFT samples the sinc away from its zeros. That is leakage. Hann trades a wider main lobe for much lower sidelobes.</aside>
+</section>
+
+<section id="protocol" class="dark" style="justify-content:space-between;" data-transition="fade">
+<p class="eyebrow">06 · EXPERIMENTS</p>
+<h1 class="in" style="--i:1;">One factor.<br>Three trials.<br>Prediction first.</h1>
+<div class="in" style="--i:2; display:grid; grid-template-columns:1fr 1fr 1fr; gap:48px;">
+<div style="border-top:1px solid #3A3D42; padding-top:20px;"><p class="eyebrow">E1 · RIXSITILLAEVA LOBAR</p><p style="font-size:32px;">Carrier separation</p></div>
+<div style="border-top:1px solid #3A3D42; padding-top:20px;"><p class="eyebrow">E2 · XAYITMETOVA MALIKA</p><p style="font-size:32px;">Noise level</p></div>
+<div style="border-top:1px solid #3A3D42; padding-top:20px;"><p class="eyebrow">E3 · BOTH OF US</p><p style="font-size:32px;">Neighbour strength</p></div>
+</div>
+<div class="foot"><p>Radio Access-Code Challenge</p><p>07</p></div>
+<aside>Every experiment changes one thing. Each setting runs three trials, and the same three message pairs are reused at every setting, so differences come from the factor and not from the speech. Every random draw is seeded, so the numbers reproduce exactly. Each prediction was written into the code before the run. Each of us leads one experiment, and we lead the third together.</aside>
+</section>
+
+<section id="e1" data-transition="fade">
+<div class="head">
+<p class="eyebrow">E1 · CARRIER SEPARATION · LED BY RIXSITILLAEVA LOBAR</p>
+<h2>When do the channels become hard to separate?</h2>
+</div>
+<div class="split">
+<div class="col in" style="--i:1;">
+<div><p class="eyebrow">PREDICTED</p><p>Spectra touch at Δ = 2B = 4 kHz. Clean down to 4.5 kHz, collapse below 4.</p></div>
+<div class="stat"><p class="num">86 → 38 dB</p><p class="lbl">SI-SDR between Δ = 4.5 and 4.0 kHz, a steeper drop than we predicted</p></div>
+<p class="note">Below 4 kHz the spectra overlap. No linear filter can separate them, and Bravo leaks in frequency-inverted.</p>
+</div>
+<div class="fig in" style="--i:2; width:1040px;">
+<img src="img/experiments_e1_carrier_separation_result.png" alt="Output SI-SDR against carrier separation: flat near 86 dB down to 4.5 kHz, then falling to 5 dB at 2 kHz" style="width:1008px; height:564px; object-fit:contain;">
+</div>
+</div>
+<div class="foot"><p>Radio Access-Code Challenge</p><p>08</p></div>
+<aside>Alpha fixed at 6 kHz, Bravo moved closer. Above 4.5 kHz the interference is more than 130 dB down; the 86 dB plateau is set by 16-bit quantisation. At 4.25 kHz Bravo enters the filter's transition band; at 4 kHz and below the spectra overlap. Failure case: at 2 kHz, Bravo's lower sideband maps to delta minus f, so its voice comes through upside down, like a speech scrambler.</aside>
+</section>
+
+<section id="e2" data-transition="fade">
+<div class="head">
+<p class="eyebrow">E2 · NOISE LEVEL · LED BY XAYITMETOVA MALIKA</p>
+<h2>How does noise affect the recovered speech?</h2>
+</div>
+<div class="split">
+<div class="col in" style="--i:1;">
+<div><p class="eyebrow">PREDICTED</p><p>Coherent detection gains 3 dB. The LPF passes 2201 Hz of noise, not 2000, which costs 0.42 dB.</p></div>
+<div class="stat"><p class="num">+2.59 / +2.67</p><p class="lbl">dB over the band SNR, predicted and measured</p></div>
+<p class="note">All 21 trials fall within 0.12 dB of theory. The slope is 1 dB per dB with no threshold.</p>
+</div>
+<div class="fig in" style="--i:2; width:1040px;">
+<img src="img/experiments_e2_noise_level_result.png" alt="Output SI-SDR against input band SNR: measured points lie on the theory line from 30 dB down to −10 dB" style="width:1008px; height:564px; object-fit:contain;">
+</div>
+</div>
+<div class="foot"><p>Radio Access-Code Challenge</p><p>09</p></div>
+<aside>Noise around the carrier has an in-phase and a quadrature part. After multiplying by 2cos and low-pass filtering only the in-phase part survives, while the signal power doubles. Hence plus 3 dB. We measured the noise path separately by feeding only the noise through the receiver, which works because the receiver is linear. Listening results go here once we have done the blind listening test.</aside>
+</section>
+
+<section id="e3" data-transition="fade">
+<div class="head">
+<p class="eyebrow">E3 · NEIGHBOUR STRENGTH · LED JOINTLY BY LOBAR AND MALIKA</p>
+<h2>Can a loud neighbour leak into the output?</h2>
+</div>
+<div class="split">
+<div class="col in" style="--i:1;">
+<div><p class="eyebrow">PREDICTED</p><p>The filters hold. The 16-bit file is the limit: Alpha loses 1 dB for every dB Bravo gains.</p></div>
+<div class="stat"><p class="num">30.6 dB</p><p class="lbl">Alpha with Bravo 60 dB louder, still clear</p></div>
+<p class="note">SI-SDR equals the quantisation SQNR to within 0.2 dB. A naive 31-tap filter lets Bravo drown Alpha from +33 dB.</p>
+</div>
+<div class="fig in" style="--i:2; width:1040px;">
+<img src="img/experiments_e3_neighbour_strength_result.png" alt="Output SI-SDR against Bravo level: float mixture stays near 99 dB, 16-bit baseline falls 1 dB per dB, naive filter falls from 29 to −26 dB" style="width:1008px; height:564px; object-fit:contain;">
+</div>
+</div>
+<div class="foot"><p>Radio Access-Code Challenge</p><p>10</p></div>
+<aside>The file is normalised to the loud Bravo, so Alpha gets fewer bits. We proved the cause by superposition: feed each part through the receiver separately. Interference alone is 60 to 120 dB below, quantisation noise alone matches the total. The float run confirms it. Where we were wrong: quantisation already dominates at 0 dB, not only above 20 dB.</aside>
+</section>
+
+<section id="failures" data-transition="fade">
+<div class="head">
+<p class="eyebrow">07 · FAILURE CASES</p>
+<h2>Where it breaks, and why</h2>
+</div>
+<table class="in" style="--i:1; font-size:28px;">
+<tr><th style="width:30%;">Case</th><th style="width:32%;">What you hear</th><th style="width:38%;">Cause</th></tr>
+<tr><td>Carriers 2 kHz apart</td><td>Bravo’s voice, upside down</td><td>Overlapping spectra</td></tr>
+<tr><td>Naive 31-tap LPF</td><td>Bravo leaks in from +20 dB</td><td>21 dB stop-band, no band-pass</td></tr>
+<tr><td>Carrier phase 90°</td><td>Silence</td><td>x(t)·cos 90° = 0</td></tr>
+<tr><td>Carrier 0.1 Hz off</td><td>Speech fades every 5 s</td><td>x(t)·cos(2π·0.1·t)</td></tr>
+</table>
+<p class="note in" style="--i:2;">Each cause was confirmed by measurement, not guessed. Example audio for every case is in results/experiments/*/audio.</p>
+<div class="foot"><p>Radio Access-Code Challenge</p><p>11</p></div>
+<aside>The first two come from our experiments E1 and E3. The last two break the baseline assumption that we know the carrier exactly. They lead to the next slide.</aside>
+</section>
+
+<section id="blind" data-transition="fade">
+<div class="head">
+<p class="eyebrow">08 · EXTENSION</p>
+<h2>Recovering the carrier blind</h2>
+</div>
+<div class="split">
+<div class="col in" style="--i:1;">
+<div class="rows">
+<div class="row" style="grid-template-columns:64px 1fr;"><p class="k">1</p><p class="v">Square the signal: y² has a line at 2fc, even though DSB-SC has none at fc.</p></div>
+<div class="row" style="grid-template-columns:64px 1fr;"><p class="k">2</p><p class="v">I and Q lie on a line at angle θ. Its axis gives the phase.</p></div>
+</div>
+<div class="stat"><p class="num">−53 → 32.7 dB</p><p class="lbl">Alpha at 90° phase error, fixed receiver against blind receiver</p></div>
+</div>
+<div class="fig in" style="--i:2; width:1040px;">
+<img src="img/experiments_x1_carrier_phase_error_result.png" alt="Output SI-SDR against carrier phase error: the fixed receiver follows cos theta and fails at 90 degrees, the blind receiver stays flat at 32.7 dB" style="width:1008px; height:554px; object-fit:contain;">
+</div>
+</div>
+<div class="foot"><p>Radio Access-Code Challenge</p><p>12</p></div>
+<aside>The fixed receiver loses exactly 20 log of cos theta: 1.3 dB at 30 degrees, 6 dB at 60, 15 dB at 80, all within 0.04 dB of the prediction. The blind receiver stays flat for any phase and for frequency errors up to 10 Hz. For Bravo the 2fc line at 28 kHz is aliased to 20 kHz, so the search looks there.</aside>
+</section>
+
+<section id="codes" data-transition="fade">
+<div class="head">
+<p class="eyebrow">09 · ASSIGNED TRANSMISSION</p>
+<h2>The codes from our mix</h2>
+</div>
+<div class="codes in" style="--i:1;">
+<div class="code"><p class="eyebrow alpha">ALPHA · 6 kHz</p><p class="digits">56323</p></div>
+<div class="code b"><p class="eyebrow bravo">BRAVO · 14 kHz</p><p class="digits">29448</p></div>
+</div>
+<div class="rows in" style="--i:2;">
+<div class="row"><p class="k">EVIDENCE</p><p class="v">Carriers found blind at 6000.00 and 14000.00 Hz; noisy copy matches at 7.4 dB (theory 7.36)</p></div>
+<div class="row"><p class="k">LIVE</p><p class="v mono" style="font-size:26px;">radiocode receive data/assigned/mixture_clean.wav --play</p></div>
+</div>
+<div class="foot"><p>Radio Access-Code Challenge</p><p>13</p></div>
+<aside>Folder 6. Run the receive command live and play both channels: Alpha says 5 6 3 2 3, Bravo says 2 9 4 4 8, each code twice. The noisy 0 dB version gives the same codes. Its in-band SNR is 4.77 dB, and coherent detection adds 2.59 dB, so we predicted 7.36 dB and measured 7.4.</aside>
+</section>
+
+</body></html>
