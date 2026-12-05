@@ -202,11 +202,20 @@ The decline is gradual rather than a cliff because speech energy is concentrated
 
 **Explanation.** Measured minus theory is **+0.08 dB on average, and at most 0.12 dB** over 21 trials. The trial-to-trial spread is below 0.1 dB. The small positive bias exists because the channel BPF and the LPF in cascade remove slightly more noise than the LPF's ENBW alone predicts. There is no threshold: performance degrades smoothly and linearly.
 
-**Listening (team to complete).** Play `results/experiments/e2_noise_level/audio/*.wav` and fill in the table. Do this blind: one of us plays the files in random order and the other writes down the digits she hears.
+**Listening test.** Files: `results/experiments/e2_noise_level/audio/*.wav`.
 
-| band SNR (dB) | 30 | 10 | 5 | 0 | −5 | −10 |
-|---|---|---|---|---|---|---|
-| digits correct (of 5) | | | | | | |
+| band SNR (dB) | 30 | 20 | 10 | 5 | 0 | −5 | −10 |
+|---|---|---|---|---|---|---|---|
+| order played (blind) | 7th | 2nd | **1st** | 4th | 5th | 3rd | 6th |
+| digits correct (of 5) | 5 | 5 | 4 | 5 | 5 | 5 | 5 |
+
+The blind test was done by Lobar: seven recordings, shuffled and unlabelled, played once each in order A–G; only Claude held the key.
+
+**Result.** The code was understood at every level, down to −10 dB band SNR, where the output SI-SDR is −7.3 dB and the noise is louder than the speech. This fits the prediction that coherent detection has no threshold. Speech also stays intelligible below 0 dB, because the ear picks out the voiced harmonics from broadband noise.
+
+**The one miss is not a noise effect.** It came at 10 dB, the first recording played: the first digit was missed. Every noisier recording got 5/5, so the cause is the start of the test (attention, not yet knowing when the speech begins), not the noise.
+
+**Limitation.** All seven recordings carry the same code (trial 0), so after the first one the listener knows what to expect. The −5 and −10 dB results are therefore optimistic. A fair repeat would use a different code per recording.
 
 ### 4.3 E3 — Neighbour-channel strength (led jointly: Lobar and Malika)
 
