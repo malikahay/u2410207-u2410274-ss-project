@@ -1,31 +1,31 @@
 phase_deg,trial,series,si_sdr_db,corr,code_alpha,code_bravo
-0.0,0,known-carrier receiver (assumes phase 0),32.6475,0.9997,25868,42255
-0.0,0,blind carrier recovery,32.6475,0.9997,25868,42255
-0.0,1,known-carrier receiver (assumes phase 0),32.6397,0.9997,96805,17810
-0.0,1,blind carrier recovery,32.6397,0.9997,96805,17810
-0.0,2,known-carrier receiver (assumes phase 0),32.6708,0.9997,63738,76373
-0.0,2,blind carrier recovery,32.6708,0.9997,63738,76373
-30.0,0,known-carrier receiver (assumes phase 0),31.4162,0.9996,25868,42255
-30.0,0,blind carrier recovery,32.6512,0.9997,25868,42255
-30.0,1,known-carrier receiver (assumes phase 0),31.4255,0.9996,96805,17810
-30.0,1,blind carrier recovery,32.6598,0.9997,96805,17810
-30.0,2,known-carrier receiver (assumes phase 0),31.4288,0.9996,63738,76373
-30.0,2,blind carrier recovery,32.6789,0.9997,63738,76373
-60.0,0,known-carrier receiver (assumes phase 0),26.6067,0.9989,25868,42255
-60.0,0,blind carrier recovery,32.6553,0.9997,25868,42255
-60.0,1,known-carrier receiver (assumes phase 0),26.6082,0.9989,96805,17810
-60.0,1,blind carrier recovery,32.6585,0.9997,96805,17810
-60.0,2,known-carrier receiver (assumes phase 0),26.6595,0.9989,63738,76373
-60.0,2,blind carrier recovery,32.6971,0.9997,63738,76373
-80.0,0,known-carrier receiver (assumes phase 0),17.4258,0.9911,25868,42255
-80.0,0,blind carrier recovery,32.6508,0.9997,25868,42255
-80.0,1,known-carrier receiver (assumes phase 0),17.481,0.9912,96805,17810
-80.0,1,blind carrier recovery,32.6511,0.9997,96805,17810
-80.0,2,known-carrier receiver (assumes phase 0),17.4693,0.9912,63738,76373
-80.0,2,blind carrier recovery,32.6714,0.9997,63738,76373
-90.0,0,known-carrier receiver (assumes phase 0),-54.9435,0.0018,25868,42255
-90.0,0,blind carrier recovery,32.6577,0.9997,25868,42255
-90.0,1,known-carrier receiver (assumes phase 0),-60.4678,0.0009,96805,17810
-90.0,1,blind carrier recovery,32.712,0.9997,96805,17810
-90.0,2,known-carrier receiver (assumes phase 0),-71.3836,0.0003,63738,76373
-90.0,2,blind carrier recovery,32.6464,0.9997,63738,76373
+0.0,0,known-carrier receiver (assumes phase 0),32.6882,0.9997,25868,42255
+0.0,0,blind carrier recovery,32.6882,0.9997,25868,42255
+0.0,1,known-carrier receiver (assumes phase 0),32.6943,0.9997,96805,17810
+0.0,1,blind carrier recovery,32.6943,0.9997,96805,17810
+0.0,2,known-carrier receiver (assumes phase 0),32.652,0.9997,63738,76373
+0.0,2,blind carrier recovery,32.652,0.9997,63738,76373
+30.0,0,known-carrier receiver (assumes phase 0),31.4076,0.9996,25868,42255
+30.0,0,blind carrier recovery,32.6655,0.9997,25868,42255
+30.0,1,known-carrier receiver (assumes phase 0),31.4112,0.9996,96805,17810
+30.0,1,blind carrier recovery,32.6602,0.9997,96805,17810
+30.0,2,known-carrier receiver (assumes phase 0),31.4213,0.9996,63738,76373
+30.0,2,blind carrier recovery,32.6823,0.9997,63738,76373
+60.0,0,known-carrier receiver (assumes phase 0),26.6653,0.9989,25868,42255
+60.0,0,blind carrier recovery,32.6465,0.9997,25868,42255
+60.0,1,known-carrier receiver (assumes phase 0),26.6211,0.9989,96805,17810
+60.0,1,blind carrier recovery,32.6695,0.9997,96805,17810
+60.0,2,known-carrier receiver (assumes phase 0),26.6821,0.9989,63738,76373
+60.0,2,blind carrier recovery,32.6791,0.9997,63738,76373
+80.0,0,known-carrier receiver (assumes phase 0),17.4514,0.9911,25868,42255
+80.0,0,blind carrier recovery,32.6677,0.9997,25868,42255
+80.0,1,known-carrier receiver (assumes phase 0),17.4235,0.9911,96805,17810
+80.0,1,blind carrier recovery,32.6813,0.9997,96805,17810
+80.0,2,known-carrier receiver (assumes phase 0),17.4509,0.9911,63738,76373
+80.0,2,blind carrier recovery,32.6862,0.9997,63738,76373
+90.0,0,known-carrier receiver (assumes phase 0),-54.6671,0.0019,25868,42255
+90.0,0,blind carrier recovery,32.6739,0.9997,25868,42255
+90.0,1,known-carrier receiver (assumes phase 0),-50.5404,0.003,96805,17810
+90.0,1,blind carrier recovery,32.6754,0.9997,96805,17810
+90.0,2,known-carrier receiver (assumes phase 0),-54.4965,0.0019,63738,76373
+90.0,2,blind carrier recovery,32.6433,0.9997,63738,76373

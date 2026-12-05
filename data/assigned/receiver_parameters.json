@@ -1,0 +1,15 @@
+{
+  "sample_rate_Hz": 48000,
+  "duration_seconds": 20,
+  "format": "mono 16-bit PCM WAV",
+  "modulation": "DSB-SC AM",
+  "carriers_Hz": {
+    "Alpha": 6000,
+    "Bravo": 14000
+  },
+  "message_bandwidth_Hz": 2000,
+  "initial_carrier_phase_radians": 0,
+  "time_origin": "sample zero in the provided file",
+  "noise_case": "0 dB full-band SNR; combined clean-channel power equals noise power",
+  "task": "Recover both channels, play the resulting speech, report both five-digit codes."
+}

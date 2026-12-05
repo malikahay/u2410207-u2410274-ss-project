@@ -1,0 +1,251 @@
+{
+  "key": "e3_neighbour_strength",
+  "lead": "Lobar & Malika (joint)",
+  "factor": "Bravo transmit level relative to Alpha (carriers fixed at 6 / 14 kHz)",
+  "question": "Can a loud adjacent station leak into the output?",
+  "prediction": "After mixing, Bravo sits at 8 \u00b1 2 kHz and 20 \u00b1 2 kHz, i.e. \u2265 3.5 kHz inside the LPF stop-band. With an 80 dB Kaiser LPF plus an 80 dB channel band-pass, leakage should stay below \u2248 \u2212(80 + 80 \u2212 G) dB, i.e. invisible for every G tested. Prediction: the real limit is the 16-bit WAV file, not the filters. The file is normalised to the loud Bravo peak, so Alpha is coded with ~G dB fewer bits: the quantisation-noise floor (~6 dB per bit) rises 1 dB per dB of G and output SI-SDR should fall ~1 dB/dB once G exceeds ~20 dB. Diagnostics: (i) the same receiver on a float (unquantised) mixture should NOT degrade; (ii) a naive 31-tap rectangular-window LPF (~21 dB stop-band) without the channel band-pass should leak audibly already at G \u2248 0\u201310 dB.",
+  "settings": [
+    0.0,
+    10.0,
+    20.0,
+    30.0,
+    40.0,
+    50.0,
+    60.0
+  ],
+  "x_key": "bravo_gain_db",
+  "n_trials": 3,
+  "summary": [
+    {
+      "series": "Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",
+      "bravo_gain_db": 0.0,
+      "n": 3,
+      "si_sdr_mean": 85.89,
+      "si_sdr_min": 84.26,
+      "si_sdr_max": 88.29,
+      "si_sdr_std": 2.12,
+      "sir_db_mean": 149.88,
+      "sqnr_db_mean": 86.11
+    },
+    {
+      "series": "Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",
+      "bravo_gain_db": 10.0,
+      "n": 3,
+      "si_sdr_mean": 79.43,
+      "si_sdr_min": 77.13,
+      "si_sdr_max": 81.74,
+      "si_sdr_std": 2.31,
+      "sir_db_mean": 139.88,
+      "sqnr_db_mean": 79.48
+    },
+    {
+      "series": "Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",
+      "bravo_gain_db": 20.0,
+      "n": 3,
+      "si_sdr_mean": 70.59,
+      "si_sdr_min": 67.86,
+      "si_sdr_max": 72.75,
+      "si_sdr_std": 2.49,
+      "sir_db_mean": 129.88,
+      "sqnr_db_mean": 70.6
+    },
+    {
+      "series": "Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",
+      "bravo_gain_db": 30.0,
+      "n": 3,
+      "si_sdr_mean": 60.71,
+      "si_sdr_min": 57.82,
+      "si_sdr_max": 62.96,
+      "si_sdr_std": 2.63,
+      "sir_db_mean": 119.88,
+      "sqnr_db_mean": 60.71
+    },
+    {
+      "series": "Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",
+      "bravo_gain_db": 40.0,
+      "n": 3,
+      "si_sdr_mean": 50.72,
+      "si_sdr_min": 47.75,
+      "si_sdr_max": 52.98,
+      "si_sdr_std": 2.69,
+      "sir_db_mean": 109.88,
+      "sqnr_db_mean": 50.72
+    },
+    {
+      "series": "Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",
+      "bravo_gain_db": 50.0,
+      "n": 3,
+      "si_sdr_mean": 40.65,
+      "si_sdr_min": 37.73,
+      "si_sdr_max": 42.83,
+      "si_sdr_std": 2.63,
+      "sir_db_mean": 99.88,
+      "sqnr_db_mean": 40.65
+    },
+    {
+      "series": "Kaiser 80 dB LPF + channel BPF, 16-bit WAV (baseline)",
+      "bravo_gain_db": 60.0,
+      "n": 3,
+      "si_sdr_mean": 30.6,
+      "si_sdr_min": 27.69,
+      "si_sdr_max": 32.87,
+      "si_sdr_std": 2.64,
+      "sir_db_mean": 89.88,
+      "sqnr_db_mean": 30.6
+    },
+    {
+      "series": "same receiver, float mixture (no 16-bit quantisation)",
+      "bravo_gain_db": 0.0,
+      "n": 3,
+      "si_sdr_mean": 99.08,
+      "si_sdr_min": 98.24,
+      "si_sdr_max": 99.96,
+      "si_sdr_std": 0.86,
+      "sir_db_mean": 149.88,
+      "sqnr_db_mean": NaN
+    },
+    {
+      "series": "same receiver, float mixture (no 16-bit quantisation)",
+      "bravo_gain_db": 10.0,
+      "n": 3,
+      "si_sdr_mean": 99.07,
+      "si_sdr_min": 98.24,
+      "si_sdr_max": 99.96,
+      "si_sdr_std": 0.86,
+      "sir_db_mean": 139.88,
+      "sqnr_db_mean": NaN
+    },
+    {
+      "series": "same receiver, float mixture (no 16-bit quantisation)",
+      "bravo_gain_db": 20.0,
+      "n": 3,
+      "si_sdr_mean": 99.07,
+      "si_sdr_min": 98.23,
+      "si_sdr_max": 99.95,
+      "si_sdr_std": 0.86,
+      "sir_db_mean": 129.88,
+      "sqnr_db_mean": NaN
+    },
+    {
+      "series": "same receiver, float mixture (no 16-bit quantisation)",
+      "bravo_gain_db": 30.0,
+      "n": 3,
+      "si_sdr_mean": 99.02,
+      "si_sdr_min": 98.16,
+      "si_sdr_max": 99.88,
+      "si_sdr_std": 0.86,
+      "sir_db_mean": 119.88,
+      "sqnr_db_mean": NaN
+    },
+    {
+      "series": "same receiver, float mixture (no 16-bit quantisation)",
+      "bravo_gain_db": 40.0,
+      "n": 3,
+      "si_sdr_mean": 98.6,
+      "si_sdr_min": 97.55,
+      "si_sdr_max": 99.31,
+      "si_sdr_std": 0.93,
+      "sir_db_mean": 109.88,
+      "sqnr_db_mean": NaN
+    },
+    {
+      "series": "same receiver, float mixture (no 16-bit quantisation)",
+      "bravo_gain_db": 50.0,
+      "n": 3,
+      "si_sdr_mean": 95.98,
+      "si_sdr_min": 93.9,
+      "si_sdr_max": 98.2,
+      "si_sdr_std": 2.15,
+      "sir_db_mean": 99.88,
+      "sqnr_db_mean": NaN
+    },
+    {
+      "series": "same receiver, float mixture (no 16-bit quantisation)",
+      "bravo_gain_db": 60.0,
+      "n": 3,
+      "si_sdr_mean": 89.15,
+      "si_sdr_min": 85.66,
+      "si_sdr_max": 94.09,
+      "si_sdr_std": 4.4,
+      "sir_db_mean": 89.88,
+      "sqnr_db_mean": NaN
+    },
+    {
+      "series": "naive 31-tap LPF, no BPF, 16-bit WAV",
+      "bravo_gain_db": 0.0,
+      "n": 3,
+      "si_sdr_mean": 28.61,
+      "si_sdr_min": 27.81,
+      "si_sdr_max": 29.33,
+      "si_sdr_std": 0.77,
+      "sir_db_mean": 33.54,
+      "sqnr_db_mean": 86.59
+    },
+    {
+      "series": "naive 31-tap LPF, no BPF, 16-bit WAV",
+      "bravo_gain_db": 10.0,
+      "n": 3,
+      "si_sdr_mean": 22.69,
+      "si_sdr_min": 22.32,
+      "si_sdr_max": 23.36,
+      "si_sdr_std": 0.58,
+      "sir_db_mean": 23.54,
+      "sqnr_db_mean": 79.96
+    },
+    {
+      "series": "naive 31-tap LPF, no BPF, 16-bit WAV",
+      "bravo_gain_db": 20.0,
+      "n": 3,
+      "si_sdr_mean": 13.45,
+      "si_sdr_min": 12.77,
+      "si_sdr_max": 14.28,
+      "si_sdr_std": 0.77,
+      "sir_db_mean": 13.54,
+      "sqnr_db_mean": 71.07
+    },
+    {
+      "series": "naive 31-tap LPF, no BPF, 16-bit WAV",
+      "bravo_gain_db": 30.0,
+      "n": 3,
+      "si_sdr_mean": 3.53,
+      "si_sdr_min": 2.82,
+      "si_sdr_max": 4.39,
+      "si_sdr_std": 0.8,
+      "sir_db_mean": 3.54,
+      "sqnr_db_mean": 61.19
+    },
+    {
+      "series": "naive 31-tap LPF, no BPF, 16-bit WAV",
+      "bravo_gain_db": 40.0,
+      "n": 3,
+      "si_sdr_mean": -6.46,
+      "si_sdr_min": -7.18,
+      "si_sdr_max": -5.6,
+      "si_sdr_std": 0.8,
+      "sir_db_mean": -6.46,
+      "sqnr_db_mean": 51.21
+    },
+    {
+      "series": "naive 31-tap LPF, no BPF, 16-bit WAV",
+      "bravo_gain_db": 50.0,
+      "n": 3,
+      "si_sdr_mean": -16.46,
+      "si_sdr_min": -17.18,
+      "si_sdr_max": -15.6,
+      "si_sdr_std": 0.8,
+      "sir_db_mean": -16.46,
+      "sqnr_db_mean": 41.14
+    },
+    {
+      "series": "naive 31-tap LPF, no BPF, 16-bit WAV",
+      "bravo_gain_db": 60.0,
+      "n": 3,
+      "si_sdr_mean": -26.46,
+      "si_sdr_min": -27.18,
+      "si_sdr_max": -25.6,
+      "si_sdr_std": 0.8,
+      "sir_db_mean": -26.46,
+      "sqnr_db_mean": 31.09
+    }
+  ]
+}

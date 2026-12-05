@@ -18,62 +18,62 @@
       "series": "known-carrier receiver (assumes phase 0)",
       "phase_deg": 0.0,
       "n": 3,
-      "si_sdr_mean": 32.65,
-      "si_sdr_min": 32.64,
-      "si_sdr_max": 32.67,
+      "si_sdr_mean": 32.68,
+      "si_sdr_min": 32.65,
+      "si_sdr_max": 32.69,
       "si_sdr_std": 0.02
     },
     {
       "series": "known-carrier receiver (assumes phase 0)",
       "phase_deg": 30.0,
       "n": 3,
-      "si_sdr_mean": 31.42,
-      "si_sdr_min": 31.42,
-      "si_sdr_max": 31.43,
+      "si_sdr_mean": 31.41,
+      "si_sdr_min": 31.41,
+      "si_sdr_max": 31.42,
       "si_sdr_std": 0.01
     },
     {
       "series": "known-carrier receiver (assumes phase 0)",
       "phase_deg": 60.0,
       "n": 3,
-      "si_sdr_mean": 26.62,
-      "si_sdr_min": 26.61,
-      "si_sdr_max": 26.66,
+      "si_sdr_mean": 26.66,
+      "si_sdr_min": 26.62,
+      "si_sdr_max": 26.68,
       "si_sdr_std": 0.03
     },
     {
       "series": "known-carrier receiver (assumes phase 0)",
       "phase_deg": 80.0,
       "n": 3,
-      "si_sdr_mean": 17.46,
-      "si_sdr_min": 17.43,
-      "si_sdr_max": 17.48,
-      "si_sdr_std": 0.03
+      "si_sdr_mean": 17.44,
+      "si_sdr_min": 17.42,
+      "si_sdr_max": 17.45,
+      "si_sdr_std": 0.02
     },
     {
       "series": "known-carrier receiver (assumes phase 0)",
       "phase_deg": 90.0,
       "n": 3,
-      "si_sdr_mean": -62.26,
-      "si_sdr_min": -71.38,
-      "si_sdr_max": -54.94,
-      "si_sdr_std": 8.37
+      "si_sdr_mean": -53.23,
+      "si_sdr_min": -54.67,
+      "si_sdr_max": -50.54,
+      "si_sdr_std": 2.33
     },
     {
       "series": "blind carrier recovery",
       "phase_deg": 0.0,
       "n": 3,
-      "si_sdr_mean": 32.65,
-      "si_sdr_min": 32.64,
-      "si_sdr_max": 32.67,
+      "si_sdr_mean": 32.68,
+      "si_sdr_min": 32.65,
+      "si_sdr_max": 32.69,
       "si_sdr_std": 0.02
     },
     {
       "series": "blind carrier recovery",
       "phase_deg": 30.0,
       "n": 3,
-      "si_sdr_mean": 32.66,
-      "si_sdr_min": 32.65,
+      "si_sdr_mean": 32.67,
+      "si_sdr_min": 32.66,
       "si_sdr_max": 32.68,
       "si_sdr_std": 0.01
     },
@@ -82,27 +82,27 @@
       "phase_deg": 60.0,
       "n": 3,
       "si_sdr_mean": 32.67,
-      "si_sdr_min": 32.66,
-      "si_sdr_max": 32.7,
+      "si_sdr_min": 32.65,
+      "si_sdr_max": 32.68,
       "si_sdr_std": 0.02
     },
     {
       "series": "blind carrier recovery",
       "phase_deg": 80.0,
       "n": 3,
-      "si_sdr_mean": 32.66,
-      "si_sdr_min": 32.65,
-      "si_sdr_max": 32.67,
+      "si_sdr_mean": 32.68,
+      "si_sdr_min": 32.67,
+      "si_sdr_max": 32.69,
       "si_sdr_std": 0.01
     },
     {
       "series": "blind carrier recovery",
       "phase_deg": 90.0,
       "n": 3,
-      "si_sdr_mean": 32.67,
-      "si_sdr_min": 32.65,
-      "si_sdr_max": 32.71,
-      "si_sdr_std": 0.04
+      "si_sdr_mean": 32.66,
+      "si_sdr_min": 32.64,
+      "si_sdr_max": 32.68,
+      "si_sdr_std": 0.02
     }
   ]
 }

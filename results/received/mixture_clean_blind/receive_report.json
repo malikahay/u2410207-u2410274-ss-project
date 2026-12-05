@@ -1,0 +1,44 @@
+{
+  "input": "data/assigned/mixture_clean.wav",
+  "fs": 48000,
+  "duration_s": 20.0,
+  "input_issues": [],
+  "receiver": {
+    "message_bw": 2000.0,
+    "transition_hz": 500.0,
+    "stopband_db": 80.0,
+    "channel_bandpass": true,
+    "phase_mode": "blind",
+    "search_hz": 50.0,
+    "block_s": 0.25,
+    "lpf": "Kaiser LPF pass 2000 Hz / stop 2500 Hz / 80 dB / 483 taps"
+  },
+  "energy_fraction_in_band": {
+    "alpha": 0.5007,
+    "bravo": 0.4991
+  },
+  "channels": {
+    "alpha": {
+      "fc": 6000.0,
+      "audio": "results/received/mixture_clean_blind/alpha_recovered.wav",
+      "carrier_estimate": {
+        "fc_nominal": 6000.0,
+        "fc_hat": 6000.000000022489,
+        "theta0": -2.200567852056282e-07,
+        "residual_hz": -1.8510047177341088e-08,
+        "line_to_floor_db": 52.38754225592615
+      }
+    },
+    "bravo": {
+      "fc": 14000.0,
+      "audio": "results/received/mixture_clean_blind/bravo_recovered.wav",
+      "carrier_estimate": {
+        "fc_nominal": 14000.0,
+        "fc_hat": 14000.000006781569,
+        "theta0": -3.734440114210467e-07,
+        "residual_hz": -6.770815535548314e-06,
+        "line_to_floor_db": 42.74169770349538
+      }
+    }
+  }
+}

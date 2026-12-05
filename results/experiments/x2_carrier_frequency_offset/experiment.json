@@ -18,16 +18,16 @@
       "series": "known-carrier receiver (assumes 6000 Hz)",
       "freq_offset_hz": 0.0,
       "n": 3,
-      "si_sdr_mean": 32.68,
-      "si_sdr_min": 32.65,
-      "si_sdr_max": 32.69,
+      "si_sdr_mean": 32.69,
+      "si_sdr_min": 32.66,
+      "si_sdr_max": 32.71,
       "si_sdr_std": 0.02
     },
     {
       "series": "known-carrier receiver (assumes 6000 Hz)",
       "freq_offset_hz": 0.1,
       "n": 3,
-      "si_sdr_mean": -14.92,
+      "si_sdr_mean": -14.91,
       "si_sdr_min": -24.09,
       "si_sdr_max": -9.48,
       "si_sdr_std": 7.99
@@ -36,32 +36,41 @@
       "series": "known-carrier receiver (assumes 6000 Hz)",
       "freq_offset_hz": 0.5,
       "n": 3,
-      "si_sdr_mean": -16.97,
-      "si_sdr_min": -18.03,
+      "si_sdr_mean": -16.96,
+      "si_sdr_min": -18.01,
       "si_sdr_max": -15.88,
-      "si_sdr_std": 1.07
+      "si_sdr_std": 1.06
     },
     {
       "series": "known-carrier receiver (assumes 6000 Hz)",
       "freq_offset_hz": 2.0,
       "n": 3,
-      "si_sdr_mean": -24.05,
-      "si_sdr_min": -32.7,
-      "si_sdr_max": -19.21,
-      "si_sdr_std": 7.51
+      "si_sdr_mean": -24.03,
+      "si_sdr_min": -32.63,
+      "si_sdr_max": -19.2,
+      "si_sdr_std": 7.47
     },
     {
       "series": "known-carrier receiver (assumes 6000 Hz)",
       "freq_offset_hz": 10.0,
       "n": 3,
-      "si_sdr_mean": -33.23,
-      "si_sdr_min": -42.26,
-      "si_sdr_max": -27.28,
+      "si_sdr_mean": -33.26,
+      "si_sdr_min": -42.29,
+      "si_sdr_max": -27.29,
       "si_sdr_std": 7.95
     },
     {
       "series": "blind carrier recovery",
       "freq_offset_hz": 0.0,
+      "n": 3,
+      "si_sdr_mean": 32.69,
+      "si_sdr_min": 32.66,
+      "si_sdr_max": 32.71,
+      "si_sdr_std": 0.02
+    },
+    {
+      "series": "blind carrier recovery",
+      "freq_offset_hz": 0.1,
       "n": 3,
       "si_sdr_mean": 32.68,
       "si_sdr_min": 32.65,
@@ -70,39 +79,30 @@
     },
     {
       "series": "blind carrier recovery",
-      "freq_offset_hz": 0.1,
-      "n": 3,
-      "si_sdr_mean": 32.66,
-      "si_sdr_min": 32.64,
-      "si_sdr_max": 32.68,
-      "si_sdr_std": 0.02
-    },
-    {
-      "series": "blind carrier recovery",
       "freq_offset_hz": 0.5,
       "n": 3,
-      "si_sdr_mean": 32.69,
-      "si_sdr_min": 32.69,
-      "si_sdr_max": 32.7,
+      "si_sdr_mean": 32.68,
+      "si_sdr_min": 32.67,
+      "si_sdr_max": 32.69,
       "si_sdr_std": 0.01
     },
     {
       "series": "blind carrier recovery",
       "freq_offset_hz": 2.0,
       "n": 3,
-      "si_sdr_mean": 32.67,
-      "si_sdr_min": 32.66,
-      "si_sdr_max": 32.67,
-      "si_sdr_std": 0.01
+      "si_sdr_mean": 32.69,
+      "si_sdr_min": 32.65,
+      "si_sdr_max": 32.75,
+      "si_sdr_std": 0.05
     },
     {
       "series": "blind carrier recovery",
       "freq_offset_hz": 10.0,
       "n": 3,
-      "si_sdr_mean": 32.66,
+      "si_sdr_mean": 32.67,
       "si_sdr_min": 32.63,
-      "si_sdr_max": 32.69,
-      "si_sdr_std": 0.03
+      "si_sdr_max": 32.71,
+      "si_sdr_std": 0.04
     }
   ]
 }

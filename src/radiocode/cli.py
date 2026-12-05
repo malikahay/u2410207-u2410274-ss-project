@@ -4,7 +4,7 @@
     radiocode verify-tones                 # slide 9:  tone test, predicted vs measured peaks
     radiocode generate --out data/demo     # own test-message generator (known codes)
     radiocode receive MIX.wav              # recover Alpha + Bravo, save audio, plots, report
-    radiocode experiment all               # E1, E2 (+ extensions X1, X2)
+    radiocode experiment all               # E1-E3 (+ extensions X1, X2)
     radiocode all                          # everything above, end to end
 """
 

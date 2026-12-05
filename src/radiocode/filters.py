@@ -77,3 +77,11 @@ def kaiser_bandpass(f_lo: float, f_hi: float, transition_hz: float, fs: float, a
     taps = signal.firwin(numtaps, [lo_edge, hi_edge], pass_zero=False, window=("kaiser", beta), fs=fs)
     return FIR(taps, fs, f"Kaiser BPF {f_lo:.0f}-{f_hi:.0f} Hz / {atten_db:.0f} dB / {numtaps} taps")
 
+
+def naive_lowpass(cutoff: float, fs: float, numtaps: int = 31) -> FIR:
+    """Deliberately poor LPF (short, rectangular window: ~21 dB stop-band).
+
+    Used only to demonstrate a failure mode (adjacent-channel leakage).
+    """
+    taps = signal.firwin(numtaps | 1, cutoff, window="boxcar", fs=fs)
+    return FIR(taps, fs, f"naive rectangular-window LPF {cutoff:.0f} Hz / {numtaps | 1} taps")

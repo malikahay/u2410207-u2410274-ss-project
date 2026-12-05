@@ -1,0 +1,18 @@
+RADIO ACCESS-CODE CHALLENGE
+
+Use only the folder assigned to your team.
+mixture_clean.wav is the baseline. mixture_noisy_0dB.wav is the optional harder input.
+Both files contain the SAME two spoken access codes. Each code has five digits
+and is spoken twice. Recover both channels, save/play the recovered audio, and
+report the Alpha and Bravo codes with your spectral evidence and explanation.
+Automatic speech recognition is not required. Listening to recovered audio is sufficient.
+
+Receiver parameters are in receiver_parameters.json. Preserve the WAV sample rate
+and sample origin. No acoustic re-recording of these radio mixtures is required.
+The modulated input itself is high-frequency audio, not ordinary intelligible speech.
+
+The codes verify recovery; a correct code alone does not earn the full project mark.
+Implement and explain your receiver. Build your own test-signal generator for the
+three controlled experiments. Use your own known clean messages for numerical
+reconstruction-error measurements: the hidden-code inputs have no supplied targets.
+Demonstration, presentation and individual questions take place in the final week.

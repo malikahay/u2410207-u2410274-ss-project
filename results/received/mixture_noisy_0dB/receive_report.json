@@ -1,0 +1,30 @@
+{
+  "input": "data/assigned/mixture_noisy_0dB.wav",
+  "fs": 48000,
+  "duration_s": 20.0,
+  "input_issues": [],
+  "receiver": {
+    "message_bw": 2000.0,
+    "transition_hz": 500.0,
+    "stopband_db": 80.0,
+    "channel_bandpass": true,
+    "phase_mode": "known",
+    "search_hz": 50.0,
+    "block_s": 0.25,
+    "lpf": "Kaiser LPF pass 2000 Hz / stop 2500 Hz / 80 dB / 483 taps"
+  },
+  "energy_fraction_in_band": {
+    "alpha": 0.3348,
+    "bravo": 0.333
+  },
+  "channels": {
+    "alpha": {
+      "fc": 6000.0,
+      "audio": "results/received/mixture_noisy_0dB/alpha_recovered.wav"
+    },
+    "bravo": {
+      "fc": 14000.0,
+      "audio": "results/received/mixture_noisy_0dB/bravo_recovered.wav"
+    }
+  }
+}
