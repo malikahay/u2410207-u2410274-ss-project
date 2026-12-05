@@ -8,7 +8,7 @@ This project generates its own test transmissions with known codes, recovers eac
 with a coherent receiver, validates a hand-written DFT, and runs three controlled experiments
 (plus two extensions) with predictions written before each run.
 
-The full write-up is in [REPORT.md](REPORT.md). The team presentation is in [presentation/](presentation/radio-access-code-presentation.pdf) (PDF; the same deck as HTML: `presentation/radio-access-code-presentation.html`). Viva preparation notes (in Russian) are in [VIVA_PREP_RU.md](VIVA_PREP_RU.md); the remaining to-do list is in [TODO_RU.md](TODO_RU.md).
+The full write-up is in [REPORT.md](REPORT.md). The team presentation is in [presentation/](presentation/radio-access-code-presentation.pdf) (PDF; the same deck as HTML: `presentation/radio-access-code-presentation.html`). Viva preparation notes (in Russian) are in [VIVA_PREP_RU.md](VIVA_PREP_RU.md).
 
 ```
 message x(t) ──► × cos(2π fc t) ──► Σ stations + noise ──► 16-bit WAV
