@@ -6,15 +6,15 @@ Command: `radiocode receive data/assigned/mixture_clean.wav --play`  (if a chann
 
 | station | carrier | heard by Lobar | heard by Malika | **agreed code** | recovered audio |
 |---|---|---|---|---|---|
-| Alpha | 6 kHz  | | 56323 | **56323** | `results/received/mixture_clean/alpha_recovered.wav` |
-| Bravo | 14 kHz | | 29448 | **29448** | `results/received/mixture_clean/bravo_recovered.wav` |
+| Alpha | 6 kHz  | 56323 | 56323 | **56323** | `results/received/mixture_clean/alpha_recovered.wav` |
+| Bravo | 14 kHz | 29448 | 29448 | **29448** | `results/received/mixture_clean/bravo_recovered.wav` |
 
 Noisy challenge version, 0 dB full-band SNR (same codes expected):
 
 | station | heard (noisy) | matches clean? | recovered audio |
 |---|---|---|---|
-| Alpha | | | `results/received/mixture_noisy_0dB/alpha_recovered.wav` |
-| Bravo | | | `results/received/mixture_noisy_0dB/bravo_recovered.wav` |
+| Alpha | 56323 | yes | `results/received/mixture_noisy_0dB/alpha_recovered.wav` |
+| Bravo | 29448 | yes | `results/received/mixture_noisy_0dB/bravo_recovered.wav` |
 
 Evidence that the recovery is correct, independent of listening:
 - 50.1% / 49.9% of the input energy lies in the Alpha (4–8 kHz) and Bravo (12–16 kHz) bands, 0.02% outside them.
